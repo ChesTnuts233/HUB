@@ -1,0 +1,87 @@
+{
+  "activeCalls": [],
+  "calls": [],
+  "connectedTools": [],
+  "operations": [],
+  "plugins": [],
+  "sequence": 0,
+  "sessionId": "d6d3a0e5-3bea-4ab3-9e9c-24142b44ed72",
+  "settings": {
+    "capabilities": [
+      "catalog.get",
+      "catalog.source.add",
+      "catalog.source.remove",
+      "catalog.refresh",
+      "catalog.set-preferences",
+      "snapshot.refresh",
+      "tool.invoke",
+      "call.cancel",
+      "call.logs",
+      "tool.install",
+      "tool.upgrade",
+      "tool.check-update",
+      "tool.rollback",
+      "tool.uninstall",
+      "plugin.set-enabled",
+      "storage.gc",
+      "settings.update",
+      "settings.set-language",
+      "directory.get",
+      "directory.set-preferences",
+      "tool.start",
+      "tool.open-folder",
+      "app.request-exit",
+      "app.exit",
+      "storage.usage",
+      "autostart.get",
+      "autostart.set",
+      "credential.status",
+      "credential.save",
+      "credential.remove"
+    ],
+    "catalog": {
+      "error": {
+        "code": "storage_error",
+        "message": "目录来源不可读；不表示目录为空"
+      },
+      "explicitRefreshOnly": true,
+      "itemCount": null,
+      "sourceCount": null,
+      "state": "error"
+    },
+    "configuredLogLevel": "info",
+    "customUi": {
+      "enabled": false,
+      "isolation": "pending-webview-verification",
+      "nativeImplemented": true
+    },
+    "idleTimeoutMs": 900000,
+    "installSources": [
+      "local",
+      "github",
+      "catalog"
+    ],
+    "language": "zh",
+    "languageError": null,
+    "logLevel": "unknown",
+    "status": "offline",
+    "storagePath": "\\\\?\\D:\\HUB\\target\\test-tmp\\plan08-native-snapshots-20261115-52cf2080\\home",
+    "storageUsage": {
+      "scope": [
+        "store",
+        "tools",
+        "data",
+        "plugins",
+        "logs",
+        "desktop"
+      ],
+      "stale": true,
+      "state": "not-measured",
+      "usedBytes": null
+    },
+    "storageUsedBytes": null
+  },
+  "status": "offline",
+  "tools": [],
+  "uiContributions": []
+}

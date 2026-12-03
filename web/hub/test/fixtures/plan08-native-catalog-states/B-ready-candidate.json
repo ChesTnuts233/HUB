@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "category": "development",
+      "currentVersion": null,
+      "description": "Production catalog state fixture",
+      "installable": true,
+      "installed": false,
+      "name": "Catalog fixture",
+      "observationId": "e9bd4e1b-b1b0-40ab-a69d-16b4098712c6",
+      "platformStatus": "supported",
+      "platforms": [],
+      "preference": {
+        "order": 0,
+        "pinned": false,
+        "visible": true
+      },
+      "sourceId": "6dcfb9cb-3806-447f-a178-c1fd5157962e",
+      "stale": false,
+      "toolId": "com.example.catalogfixture",
+      "version": "1.2.3"
+    }
+  ],
+  "kind": "catalog",
+  "readAtMs": 1794726134737,
+  "sources": [
+    {
+      "attemptedAtMs": 1794726134715,
+      "config": {
+        "kind": "local",
+        "location": "\\\\?\\D:\\HUB\\target\\test-tmp\\plan08-catalog-state-fixtures-20261115-2f058a91\\ready-stale\\source"
+      },
+      "error": null,
+      "itemCount": 1,
+      "observationId": "e9bd4e1b-b1b0-40ab-a69d-16b4098712c6",
+      "observedAtMs": 1794726134715,
+      "revision": "f5d40e9e-b060-46f4-8b4c-04beb7b23c03",
+      "sourceId": "6dcfb9cb-3806-447f-a178-c1fd5157962e",
+      "stale": false,
+      "status": "ready"
+    }
+  ]
+}

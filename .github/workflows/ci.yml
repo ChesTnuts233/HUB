@@ -4,20 +4,82 @@ on:
   pull_request:
 jobs:
   rust:
+    env:
+      CARGO_HOME: ${{ github.workspace }}/target/cargo-home
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/c04-target
+      CARGO_PROFILE_DEV_DEBUG: "1"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      TMP: ${{ github.workspace }}/target/test-tmp
+      TEMP: ${{ github.workspace }}/target/test-tmp
+      UV_CACHE_DIR: ${{ github.workspace }}/target/uv-cache
+      UV_PYTHON_INSTALL_DIR: ${{ github.workspace }}/target/uv-python
     strategy:
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare isolated Rust and Python runtime directories
+        run: node -e "const fs=require('fs'); for (const p of ['target/cargo-home','target/c04-target','target/test-tmp','target/uv-cache','target/uv-python']) fs.mkdirSync(p,{recursive:true})"
       - uses: dtolnay/rust-toolchain@1.89.0
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
-      - run: cargo build --workspace
+        with:
+          workspaces: ". -> target/c04-target"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.12.8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+      - run: python -m pip install uv
+      - run: python -I -B scripts/cargo.py run -p hub-protocol --example schemas -- --check
+      - run: python -I -B scripts/cargo.py fmt --all -- --check
+      - run: python -I -B scripts/cargo.py clippy --workspace --all-targets -- -D warnings
+      - run: python -I -B scripts/cargo.py test --workspace
+      - run: python -I -B scripts/cargo.py build --workspace
+      - name: Build real three-language SDK peer
+        run: python -I -B scripts/cargo.py build -p hub-sdk-rust --example c12_peer --locked
+      - name: Real hubd three-language calls and restart recovery
+        timeout-minutes: 3
+        run: python -I -B examples/integration/run.py
+      - name: Production config online plugin management and CLI JSON E2E
+        timeout-minutes: 3
+        run: python -I -B crates/hub-cli/tests/c09_e2e.py Production
+      - name: Verify production CLI ignores crash-test configuration
+        timeout-minutes: 1
+        run: python -I -B crates/hub-cli/tests/c04c05_e2e.py --production
+      - name: Verify production CLI ignores credential-test configuration
+        timeout-minutes: 1
+        run: python -I -B crates/hub-cli/tests/c06_e2e.py --production
+      - name: Test storage transaction and audit configuration
+        run: python -I -B scripts/cargo.py test -p hub-cas -p hub-plugins -p hub-core -p hub-cli --lib --bins --features hub-cli/test-hooks --locked
+      - name: Build isolated CLI crash checkpoints
+        run: python -I -B scripts/cargo.py build -p hub-cli --features test-hooks --locked
+      - name: Real CLI crash recovery and daemon persistence E2E
+        timeout-minutes: 3
+        run: python -I -B crates/hub-cli/tests/c04c05_e2e.py
+      - name: Build GitHub signature fixture
+        run: python -I -B scripts/cargo.py build -p hub-cli --features test-hooks --example signature_fixture --bins --locked
+      - name: GitHub source trust and credential boundaries E2E
+        timeout-minutes: 3
+        run: python -I -B crates/hub-cli/tests/c06_e2e.py
+      - name: Build isolated CAS process fixture
+        run: python -I -B scripts/cargo.py build -p hub-cas --features test-hooks --example cas_process_fixture --locked
+      - name: CAS transport and independent process GC crash E2E
+        timeout-minutes: 3
+        run: python -I -B crates/hub-cli/tests/c07c08_e2e.py
+      - name: System credentials roundtrip in ephemeral hosted CI account only
+        if: runner.environment == 'github-hosted'
+        timeout-minutes: 2
+        env:
+          HUB_HOME: ${{ github.workspace }}/target/c06-credential-ci
+          HUB_CREDENTIAL_ROUNDTRIP: isolated-ci
+        run: |
+          node -e "require('fs').mkdirSync(process.env.HUB_HOME,{recursive:true})"
+          python -I -B scripts/cargo.py test -p hub-plugins credentials::tests::isolated_ci_system_credential_roundtrip --locked -- --ignored --exact
   frontend:
     strategy:
       matrix:

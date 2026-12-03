@@ -10,7 +10,7 @@
 
 约束：
 
-- 被管理的工具形态混合：Python 脚本、CLI、桌面 GUI 程序、DCC 插件。
+- 目标可接入工具形态包括 Python 脚本、CLI、桌面 GUI 程序和可扩展的 attached 宿主插件；当前 Plan 04/06 不实现具体 DCC 宿主适配器。
 - HUB 客户端运行在 Windows 和 macOS。
 - 底层用 Rust，界面用 Web 前端。
 
@@ -115,6 +115,7 @@ platforms = ["windows", "macos"]
 kind = "python"                    # python | exe | node | dcc
 entry = "exporter/main.py"
 mode = "oneshot"                   # oneshot | daemon | attached
+transport = "tcp"                  # tcp（默认）| stdio（HUB 拉起的子进程）
 python = ">=3.9"
 # kind = "dcc" 时还需要：host = "maya"，host_versions = ">=2022"
 
@@ -146,7 +147,7 @@ subscribes = []
 |---|---|---|
 | `oneshot` | 每次调用启动一个进程，调用结束即退出 | 脚本、CLI |
 | `daemon` | 常驻进程，首次调用时拉起，空闲超时后可回收 | GUI 程序、服务 |
-| `attached` | 运行在宿主进程内，由宿主启动后主动连接 HUB | DCC 插件 |
+| `attached` | 由外部宿主启动后主动连接 HUB；HUB 保留通用握手与会话支持 | 嵌入式/宿主插件（具体宿主适配器另行规划） |
 
 `attached` 工具未连接时，HUB 按运行时插件的策略处理：可以拉起宿主程序，也可以直接返回 `TOOL_UNAVAILABLE`。
 
@@ -157,6 +158,7 @@ subscribes = []
 - 帧格式：每条消息是一行 UTF-8 JSON，以 `\n` 结尾。
 - 大数据不走消息体：传文件路径或内容寻址仓库里的 blob 引用。
 - HUB 拉起的工具通过环境变量拿到连接信息：`HUB_ENDPOINT`、`HUB_TOKEN`、`HUB_TOOL_ID`、`HUB_INVOCATION_ID`。
+- `HUB_TOKEN` 是运行时为当前工具进程签发的独立令牌，绑定工具 ID；连接关闭、进程结束或 runtime 回收时撤销。`endpoint.json` 中的是引导令牌，只用于 HUB CLI 和显式允许的通用 `attached` 工具。
 - 宿主内启动的工具（`attached`）读取 `<HUB_HOME>/run/endpoint.json`，该文件只对当前用户可读，内含端口和引导令牌。
 - 连接后第一条消息必须是 `hub.hello`，带令牌、工具 id、协议版本；HUB 返回协商后的版本和会话 id。
 
@@ -175,6 +177,10 @@ subscribes = []
 | HUB → 工具 | `tool.cancel` | 请求取消 |
 | HUB → 工具 | `tool.shutdown` | 请求退出 |
 | 双向通知 | `$/progress`、`$/log`、`$/event` | 进度、日志、事件 |
+| 插件进程 → HUB | `plugin.hello` | 插件令牌、插件 ID、插件版本及协议版本握手 |
+| 插件进程 → HUB | `plugin.describe` | 提交清单声明的扩展实现列表 |
+| HUB → 插件进程 | `plugin.lifecycle` | 请求启动或停止已握手的插件 |
+| HUB ↔ 插件进程 | `plugin.extension.invoke` | 将扩展点操作和 JSON 输入转发给插件并返回 JSON 结果 |
 
 ### 7.3 一次调用的流程
 
@@ -206,7 +212,7 @@ subscribes = []
 
 ### 7.5 SDK 与命令行
 
-- Python SDK：只依赖标准库，最低支持 Python 3.7，兼容 DCC 内嵌解释器，提供把调用切回宿主主线程的调度器。
+- Python SDK：只依赖标准库，最低支持 Python 3.7，提供可替换的通用主线程调度器；不绑定 DCC SDK 或宿主。
 - Rust SDK、TypeScript SDK。
 - `hub call <能力名> --input <json>`：任何语言都可通过它调用。
 - `hub codegen`：从清单生成带类型的调用桩和能力提供方骨架。
@@ -219,6 +225,8 @@ subscribes = []
 - **外部插件**：独立进程，使用第 7 节的协议接入，另带插件清单 `hub.plugin.toml` 声明自己实现的扩展点。
 - **界面贡献**：插件在清单里声明面板、菜单、工具卡片动作，前端以隔离的 iframe 加载，通过 postMessage 与 HUB 通信。
 
+插件清单用 runtime = "python"、"node"、"exe" 或兼容模式 "auto" 选择启动器，并以包内相对 entry 指定入口；省略 runtime 时按入口兼容推断。`plugin.dependencies` 声明插件启动依赖。hubd 自动发现已启用插件，依赖优先启动、逆序停止，为每个插件进程生成独立 token，并经 stdio 执行 plugin.hello、plugin.describe 和 plugin.lifecycle 握手；握手后声明的扩展只能通过 plugin.extension.invoke 使用。Transport 扩展通过 connection_id 转发活动连接的 receive/send/close。运行时的工具子进程在 Windows 绑定 KILL_ON_JOB_CLOSE Job Object；Unix 使用独立进程组并启动独立监护进程，在 hubd 异常退出或工具根进程提前退出时回收整个进程组。
+
 第一版不做 WASM 沙箱；外部插件拥有用户级权限。
 
 ### 8.2 扩展点
@@ -226,7 +234,7 @@ subscribes = []
 | 扩展点 | 作用 | 首批内置实现 |
 |---|---|---|
 | `transport` | 工具如何连接 HUB | 回环 TCP、stdio |
-| `runtime` | 如何启动和管理工具 | python（uv）、exe、dcc |
+| `runtime` | 如何启动和管理工具 | python（uv）、exe；通用 attached 会话协议 |
 | `source` | 从哪里获取工具 | 本地目录、GitHub、Server |
 | `data_provider` | 目录、配置、用户数据从哪来 | 本地 SQLite、Server |
 | `middleware` | 调用链上的拦截 | 权限检查、审计、限流 |
@@ -336,4 +344,5 @@ subscribes = []
 
 待定：
 
-- 首批支持的 DCC 软件。目前按 Maya 和 Blender 做示例，实际清单需要需求方提供；plan 04 和 06 开工前要确认。
+- DCC 专用适配器不属于当前 Plan 02–08 验收范围；当前保留通用 attached 协议、清单 host metadata 和 SDK 主线程队列抽象，不声明支持 Maya、Blender 或其他具体宿主。
+- HUB 根项目许可证为需求方确认的 MIT；skills/refactoring-ui 保持其独立上游 MIT 许可证和 attribution 文件。

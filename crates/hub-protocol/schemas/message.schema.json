@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Request_for_AnyValue"
+        }
+      ],
+      "description": "方法调用或通知。"
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Response_for_AnyValue"
+        }
+      ],
+      "description": "成功结果。"
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ErrorResponse"
+        }
+      ],
+      "description": "错误结果。"
+    }
+  ],
+  "definitions": {
+    "ErrorResponse": {
+      "description": "JSON-RPC 错误响应。",
+      "properties": {
+        "error": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/RpcError"
+            }
+          ],
+          "description": "错误详情。"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RequestId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "请求 ID；无法解析请求时为空。"
+        },
+        "jsonrpc": {
+          "description": "固定为 2.0。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "jsonrpc"
+      ],
+      "type": "object"
+    },
+    "RequestId": {
+      "anyOf": [
+        {
+          "description": "整数标识。",
+          "format": "int64",
+          "type": "integer"
+        },
+        {
+          "description": "字符串标识。",
+          "type": "string"
+        }
+      ],
+      "description": "请求 ID。"
+    },
+    "Request_for_AnyValue": {
+      "description": "JSON-RPC 请求。",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RequestId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "请求 ID；通知必须省略。"
+        },
+        "jsonrpc": {
+          "description": "固定为 2.0。",
+          "type": "string"
+        },
+        "method": {
+          "description": "方法名。",
+          "type": "string"
+        },
+        "params": {
+          "description": "方法参数。"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "method"
+      ],
+      "type": "object"
+    },
+    "Response_for_AnyValue": {
+      "description": "成功响应。",
+      "properties": {
+        "id": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/RequestId"
+            }
+          ],
+          "description": "请求 ID。"
+        },
+        "jsonrpc": {
+          "description": "固定为 2.0。",
+          "type": "string"
+        },
+        "result": {
+          "description": "方法结果。"
+        }
+      },
+      "required": [
+        "id",
+        "jsonrpc",
+        "result"
+      ],
+      "type": "object"
+    },
+    "RpcError": {
+      "description": "JSON-RPC 错误对象。",
+      "properties": {
+        "code": {
+          "description": "错误码。",
+          "format": "int32",
+          "type": "integer"
+        },
+        "data": {
+          "description": "可选结构化错误详情。"
+        },
+        "message": {
+          "description": "可读消息。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "JSON-RPC 请求、通知、成功响应或错误响应。",
+  "title": "Message"
+}

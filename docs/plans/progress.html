@@ -1,0 +1,883 @@
+<!doctype html>
+<!--
+  HUB 项目进度页（静态、单文件、无依赖；直接双击打开）
+
+  设计约束（Refactoring UI · Workflow B）
+  - 内容分级
+    主：当前所处位置（正在收尾 Plan 08）与三类计划数量。
+    次：正在做的事、已完成部分、未完成部分。
+    三级：15 份计划逐项状态、数据来源与口径说明。
+  - 操作：纯展示页，没有主操作按钮；仅有指向原始文档的文字链接。
+  - 令牌：取自 web/ui/src/tokens.css（下方 :root 为其子集的原值拷贝，未新增颜色）。
+    字号 12/14/16/20/30；间距 4/8/12/16/24/32/48；字重 400/500/600；
+    圆角 12px 与胶囊；文字颜色仅 text / secondary / tertiary 三档。
+  - 状态同时用符号 + 文字表达，不单靠颜色。
+  - 不计算完成百分比：各计划的验收口径不同，只按计划份数计数。
+
+  更新方法：改动下方 HTML 中的文字即可；数据来自 docs/plans 下的报告与矩阵。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HUB 项目进度</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        /* 以下取值与 web/ui/src/tokens.css 一致 */
+        --ramp-neutral-50: hsl(218 22% 98%);
+        --ramp-neutral-100: hsl(218 20% 95%);
+        --ramp-neutral-200: hsl(218 17% 88%);
+        --ramp-neutral-300: hsl(218 14% 78%);
+        --ramp-neutral-400: hsl(218 11% 62%);
+        --ramp-neutral-600: hsl(218 12% 38%);
+        --ramp-neutral-700: hsl(218 14% 29%);
+        --ramp-neutral-800: hsl(218 18% 20%);
+        --ramp-neutral-900: hsl(218 22% 12%);
+        --ramp-neutral-950: hsl(218 26% 7%);
+        --ramp-primary-300: hsl(215 85% 75%);
+        --ramp-primary-600: hsl(220 70% 42%);
+        --ramp-primary-700: hsl(220 74% 34%);
+        --ramp-success-100: hsl(145 65% 93%);
+        --ramp-success-700: hsl(145 62% 26%);
+        --ramp-success-900: hsl(145 68% 13%);
+        --ramp-warning-100: hsl(38 90% 92%);
+        --ramp-warning-700: hsl(30 78% 31%);
+        --ramp-warning-900: hsl(28 80% 15%);
+
+        --color-page: var(--ramp-neutral-50);
+        --color-surface: hsl(0 0% 100%);
+        --color-surface-muted: var(--ramp-neutral-100);
+        --color-text: var(--ramp-neutral-950);
+        --color-text-secondary: var(--ramp-neutral-700);
+        --color-text-tertiary: var(--ramp-neutral-600);
+        --color-border: var(--ramp-neutral-200);
+        --color-action: var(--ramp-primary-700);
+        --color-focus: var(--ramp-primary-600);
+        --color-success-bg: var(--ramp-success-100);
+        --color-success-text: var(--ramp-success-700);
+        --color-warning-bg: var(--ramp-warning-100);
+        --color-warning-text: var(--ramp-warning-700);
+
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-6: 24px;
+        --space-8: 32px;
+        --space-12: 48px;
+        --font-xs: 12px;
+        --font-sm: 14px;
+        --font-md: 16px;
+        --font-xl: 20px;
+        --font-3xl: 30px;
+        --font-weight-normal: 400;
+        --font-weight-medium: 500;
+        --font-weight-strong: 600;
+        --line-heading: 1.25;
+        --line-body: 1.5;
+        --line-loose: 1.75;
+        --radius: 12px;
+        --radius-pill: 999px;
+        --border-width: 1px;
+        --focus-width: 2px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-page: var(--ramp-neutral-950);
+          --color-surface: var(--ramp-neutral-900);
+          --color-surface-muted: var(--ramp-neutral-800);
+          --color-text: var(--ramp-neutral-50);
+          --color-text-secondary: var(--ramp-neutral-300);
+          --color-text-tertiary: var(--ramp-neutral-400);
+          --color-border: var(--ramp-neutral-800);
+          --color-action: var(--ramp-primary-300);
+          --color-focus: var(--ramp-primary-300);
+          --color-success-bg: var(--ramp-success-900);
+          --color-success-text: var(--ramp-success-100);
+          --color-warning-bg: var(--ramp-warning-900);
+          --color-warning-text: var(--ramp-warning-100);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-page);
+        color: var(--color-text);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          "Microsoft YaHei",
+          "PingFang SC",
+          sans-serif;
+        font-size: var(--font-md);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--line-body);
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: var(--space-12) var(--space-6);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
+        margin: 0;
+      }
+
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+
+      a {
+        color: var(--color-action);
+      }
+
+      a:focus-visible {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: var(--space-1);
+      }
+
+      section {
+        margin-top: var(--space-12);
+      }
+
+      /* 区块标题作为标签使用：小、次要色 */
+      .label {
+        font-size: var(--font-sm);
+        font-weight: var(--font-weight-strong);
+        color: var(--color-text-secondary);
+      }
+
+      .note {
+        font-size: var(--font-sm);
+        color: var(--color-text-tertiary);
+      }
+
+      /* 头部 */
+      header h1 {
+        margin-top: var(--space-2);
+        font-size: var(--font-3xl);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-heading);
+      }
+
+      header .lead {
+        max-width: 34em;
+        margin-top: var(--space-3);
+        color: var(--color-text-secondary);
+        line-height: var(--line-loose);
+      }
+
+      header .note {
+        margin-top: var(--space-3);
+      }
+
+      /* 数量概览 */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+        margin-top: var(--space-8);
+      }
+
+      .stat {
+        padding: var(--space-4) var(--space-6);
+        background: var(--color-surface);
+        border-radius: var(--radius);
+      }
+
+      .stat .value {
+        font-size: var(--font-3xl);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-heading);
+      }
+
+      .stat .unit {
+        margin-left: var(--space-1);
+        font-size: var(--font-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--color-text-tertiary);
+      }
+
+      .stat .name {
+        margin-top: var(--space-1);
+        font-size: var(--font-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-text-secondary);
+      }
+
+      /* 15 份计划的分段条 */
+      .track {
+        display: grid;
+        grid-template-columns: repeat(15, 1fr);
+        gap: var(--space-1);
+        margin-top: var(--space-4);
+      }
+
+      .track li {
+        padding: var(--space-2) 0;
+        border-radius: var(--space-1);
+        font-size: var(--font-xs);
+        font-weight: var(--font-weight-medium);
+        text-align: center;
+      }
+
+      .done {
+        background: var(--color-success-bg);
+        color: var(--color-success-text);
+      }
+
+      .doing {
+        background: var(--color-warning-bg);
+        color: var(--color-warning-text);
+      }
+
+      .todo {
+        background: var(--color-surface-muted);
+        color: var(--color-text-tertiary);
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-6);
+        margin-top: var(--space-3);
+      }
+
+      /* 状态标签：符号 + 文字 */
+      .pill {
+        display: inline-block;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        font-size: var(--font-xs);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-loose);
+        white-space: nowrap;
+      }
+
+      /* 卡片 */
+      .card {
+        margin-top: var(--space-4);
+        padding: var(--space-6);
+        background: var(--color-surface);
+        border-radius: var(--radius);
+      }
+
+      .card h3 {
+        font-size: var(--font-xl);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-heading);
+      }
+
+      .card h3 + p {
+        max-width: 38em;
+        margin-top: var(--space-2);
+        color: var(--color-text-secondary);
+      }
+
+      .steps {
+        margin-top: var(--space-6);
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: var(--space-6) 1fr;
+        gap: var(--space-2);
+        padding: var(--space-2) 0;
+        color: var(--color-text-secondary);
+      }
+
+      .steps .now {
+        color: var(--color-text);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .steps small {
+        display: block;
+        font-size: var(--font-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--color-text-tertiary);
+      }
+
+      /* 已完成 / 未完成 两栏 */
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+        margin-top: var(--space-4);
+      }
+
+      .columns .card {
+        margin-top: 0;
+      }
+
+      .columns h3 {
+        font-size: var(--font-md);
+      }
+
+      .group {
+        margin-top: var(--space-6);
+      }
+
+      .group h4 {
+        margin: 0 0 var(--space-2);
+        font-size: var(--font-sm);
+        font-weight: var(--font-weight-strong);
+        color: var(--color-text-secondary);
+      }
+
+      .group li {
+        position: relative;
+        padding: var(--space-1) 0 var(--space-1) var(--space-4);
+        font-size: var(--font-sm);
+        color: var(--color-text-secondary);
+      }
+
+      .group li::before {
+        content: "·";
+        position: absolute;
+        left: var(--space-1);
+        font-weight: var(--font-weight-strong);
+        color: var(--color-text-tertiary);
+      }
+
+      /* 计划列表 */
+      .plans {
+        margin-top: var(--space-4);
+        background: var(--color-surface);
+        border-radius: var(--radius);
+      }
+
+      .plans li {
+        display: grid;
+        grid-template-columns: var(--space-8) 11em 1fr auto;
+        gap: var(--space-4);
+        align-items: baseline;
+        padding: var(--space-3) var(--space-6);
+        border-top: var(--border-width) solid var(--color-border);
+      }
+
+      .plans li:first-child {
+        border-top: 0;
+      }
+
+      .plans .no {
+        font-size: var(--font-sm);
+        color: var(--color-text-tertiary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .plans .title {
+        font-weight: var(--font-weight-medium);
+      }
+
+      .plans .desc {
+        font-size: var(--font-sm);
+        color: var(--color-text-secondary);
+      }
+
+      footer {
+        margin-top: var(--space-12);
+        padding-top: var(--space-6);
+        border-top: var(--border-width) solid var(--color-border);
+      }
+
+      footer p {
+        max-width: 44em;
+      }
+
+      footer p + p {
+        margin-top: var(--space-2);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: var(--space-8) var(--space-4);
+        }
+
+        .stats,
+        .columns {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          gap: var(--space-2);
+        }
+
+        .stat {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          padding: var(--space-3) var(--space-4);
+        }
+
+        .stat .value {
+          order: 2;
+          font-size: var(--font-xl);
+        }
+
+        .stat .name {
+          margin-top: 0;
+        }
+
+        .track {
+          gap: 2px;
+        }
+
+        .card {
+          padding: var(--space-4);
+        }
+
+        .plans li {
+          grid-template-columns: var(--space-6) 1fr auto;
+          gap: var(--space-1) var(--space-2);
+          padding: var(--space-3) var(--space-4);
+        }
+
+        .plans .desc {
+          grid-column: 2 / -1;
+          grid-row: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="label">HUB 项目进度</p>
+        <h1>桌面版收尾：先修启动器，再复验 V3</h1>
+        <p class="lead">
+          命令行内核（Plan 01–07）已有 Windows 交付证据；V2
+          已跑通真实安装、调用、卸载与正常退出。V3
+          显示修复已通过代码复核，真实窗口仍待复验。当前阻塞是新手动启动器的异常收尾问题。
+        </p>
+        <p class="note">
+          快照：2026-11-16 · 按已记录证据整理，非本日重跑 · 15
+          份计划不折算百分比
+        </p>
+        <p class="note">
+          <a href="progress-detail.md"
+            >查看详细进度：逐项实现、验收、阻塞与下一步</a
+          >
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <p class="value">7<span class="unit">份</span></p>
+            <p class="name">✓ 已交付（Windows 已验收）</p>
+          </div>
+          <div class="stat">
+            <p class="value">1<span class="unit">份</span></p>
+            <p class="name">◐ 进行中</p>
+          </div>
+          <div class="stat">
+            <p class="value">7<span class="unit">份</span></p>
+            <p class="name">○ 未开始</p>
+          </div>
+        </div>
+
+        <ol class="track" aria-label="15 份计划的状态">
+          <li class="done" title="01 仓库与规范：已交付">01</li>
+          <li class="done" title="02 协议与清单：已交付">02</li>
+          <li class="done" title="03 内核与插件宿主：已交付">03</li>
+          <li class="done" title="04 传输与运行时：已交付">04</li>
+          <li class="done" title="05 命令行与开发工具：已交付">05</li>
+          <li class="done" title="06 SDK：已交付">06</li>
+          <li class="done" title="07 本地存储与来源：已交付">07</li>
+          <li class="doing" title="08 HUB 桌面界面：进行中">08</li>
+          <li class="todo" title="09 Server 核心：未开始">09</li>
+          <li class="todo" title="10 权限、呈现策略与审计：未开始">10</li>
+          <li class="todo" title="11 HUB 对接 Server：未开始">11</li>
+          <li class="todo" title="12 管理页面：未开始">12</li>
+          <li class="todo" title="13 MCP 网关：未开始">13</li>
+          <li class="todo" title="14 三个 Skill：未开始">14</li>
+          <li class="todo" title="15 打包与部署：未开始">15</li>
+        </ol>
+        <div class="legend note">
+          <span>M1 独立版内核：01–07</span>
+          <span>M2 个人版：08</span>
+          <span>M3 团队版：09–12</span>
+          <span>M4 增强与交付：13–15</span>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="label">当前在做</h2>
+        <div class="card">
+          <h3>Plan 08 · 新启动器仍有 1 项明确开放问题</h3>
+          <p>
+            用户手动 V3
+            会话曾显示服务离线。新启动器的必要环境保留与即时安全日志已通过离线复核，但记录写入失败时遗漏日志线程收尾。修正并独立复核通过后，才能继续真实冷启动和显示复验。
+          </p>
+          <ol class="steps">
+            <li>
+              <span aria-hidden="true">✓</span>
+              <span>
+                V2 真实安装、调用、卸载与正常退出通过
+                <small
+                  >添加来源、检查与安装、表单必填和整数校验、调用、卸载、存储统计及停止本实例服务并退出均有当次证据</small
+                >
+              </span>
+            </li>
+            <li>
+              <span aria-hidden="true">✓</span>
+              <span>
+                两处显示问题已修复并通过代码复核
+                <small
+                  >非空来源误显示空态、详情运行版本未显示；F161 开发测试
+                  161/161，通过独立定向和组件复核，尚非 GUI 复验</small
+                >
+              </span>
+            </li>
+            <li>
+              <span aria-hidden="true">✓</span>
+              <span>
+                V3 构建与身份已核验
+                <small
+                  >受控冷启动曾通过；后续用户手动会话服务离线，只验了导航、托盘请求与仅退出界面，未做业务流程</small
+                >
+              </span>
+            </li>
+            <li class="now">
+              <span aria-hidden="true">◐</span>
+              <span>
+                当前开放：新启动器异常路径遗漏日志线程收尾
+                <small
+                  >process.json 写失败时跳过两条捕获线程的 join；20
+                  项原测试通过不能覆盖该缺口，暂不建议交付运行</small
+                >
+              </span>
+            </li>
+            <li>
+              <span aria-hidden="true">○</span>
+              <span>
+                下一步：修正并独立复核，再做 V3 真实冷启动与显示复验
+                <small
+                  >先确认
+                  connected，再验证非空来源与当前运行版本；macOS、系统能力、公网与隔离界面仍单列待验</small
+                >
+              </span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="label">已完成与未完成</h2>
+        <div class="columns">
+          <div class="card">
+            <h3>✓ 已完成</h3>
+
+            <div class="group">
+              <h4>命令行内核（Plan 01–07，Windows）</h4>
+              <ul>
+                <li>仓库、工具链、CI 配置与 MIT 许可证</li>
+                <li>统一协议、工具清单校验、Schema 及三种语言的类型生成</li>
+                <li>内核与插件宿主：调用路由、事件、取消与超时</li>
+                <li>TCP / stdio 传输，Python、exe、DCC 内嵌三种运行方式</li>
+                <li>hub / hubd 命令行，脚手架、代码生成与插件测试</li>
+                <li>Python、Rust、TypeScript 三套 SDK</li>
+                <li>
+                  安装、升级、回滚、卸载，GitHub 来源与签名校验，共享依赖存储
+                </li>
+              </ul>
+            </div>
+
+            <div class="group">
+              <h4>桌面界面（Plan 08，已开发并通过无界面复核）</h4>
+              <ul>
+                <li>桌面外壳、六个页面、共享组件库、明暗主题、中英文</li>
+                <li>工具库：搜索、分类、置顶，本地与 GitHub 来源安装</li>
+                <li>工具详情、试调用、调用历史与日志、资源占用</li>
+                <li>
+                  插件列表与设置、存储占用与清理、GitHub 令牌、开机自启、托盘
+                </li>
+                <li>新版本检查与提示</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>○ 未完成</h3>
+
+            <div class="group">
+              <h4>Plan 08 还差的验收</h4>
+              <ul>
+                <li>新启动器异常收尾修正与独立复核；随后真实连接验证</li>
+                <li>V3 两处显示修复的真实窗口复验与运行资产证据</li>
+                <li>关闭主窗口后，命令行跨工具调用仍可用</li>
+                <li>托盘剩余场景、开机自启、系统凭据在真实系统中的表现</li>
+                <li>经 GitHub 公网的安装 → 升级 → 回滚全流程</li>
+                <li>工具自带界面面板：目前固定关闭，功能与安全验收均未做</li>
+                <li>全部页面的中英文无漏译核对</li>
+              </ul>
+            </div>
+
+            <div class="group">
+              <h4>macOS</h4>
+              <ul>
+                <li>Plan 01–08 均未在 macOS 上实际构建和运行</li>
+                <li>远端 CI 尚未实跑</li>
+              </ul>
+            </div>
+
+            <div class="group">
+              <h4>尚未开始的计划</h4>
+              <ul>
+                <li>
+                  Server 后台、权限与审计、HUB 对接 Server、管理页面（09–12）
+                </li>
+                <li>MCP 网关、三个 AI Skill（13–14）</li>
+                <li>安装包、自动更新与部署（15）；目前没有代码签名证书</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="label">全部计划</h2>
+        <ol class="plans">
+          <li>
+            <span class="no">01</span>
+            <span class="title">仓库与规范</span>
+            <span class="desc"
+              >工作区、工具链、CI 配置已就绪；远端 CI 与 macOS 未实跑</span
+            >
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">02</span>
+            <span class="title">协议与清单</span>
+            <span class="desc">协议只定义一次，Schema 与 SDK 类型自动生成</span>
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">03</span>
+            <span class="title">内核与插件宿主</span>
+            <span class="desc">插件隔离、七类扩展点、调用与事件</span>
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">04</span>
+            <span class="title">传输与运行时</span>
+            <span class="desc">真实双向跨工具调用通过；macOS 进程管理待验</span>
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">05</span>
+            <span class="title">命令行与开发工具</span>
+            <span class="desc">配置、插件管理、脚手架、代码生成</span>
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">06</span>
+            <span class="title">SDK</span>
+            <span class="desc">Python、Rust、TypeScript 三套 SDK 与分发</span>
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">07</span>
+            <span class="title">本地存储与来源</span>
+            <span class="desc"
+              >安装事务与崩溃恢复、GitHub 与签名、共享存储</span
+            >
+            <span class="pill done">✓ 已交付</span>
+          </li>
+          <li>
+            <span class="no">08</span>
+            <span class="title">HUB 桌面界面</span>
+            <span class="desc"
+              >V2 部分闭环通过；启动器 P2 开放，V3 显示待复验</span
+            >
+            <span class="pill doing">◐ 进行中</span>
+          </li>
+          <li>
+            <span class="no">09</span>
+            <span class="title">Server 核心</span>
+            <span class="desc">只有空的工程占位</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">10</span>
+            <span class="title">权限、呈现策略与审计</span>
+            <span class="desc">依赖 09</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">11</span>
+            <span class="title">HUB 对接 Server</span>
+            <span class="desc">依赖 08、10</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">12</span>
+            <span class="title">管理页面</span>
+            <span class="desc">只有空的工程占位；依赖 10</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">13</span>
+            <span class="title">MCP 网关</span>
+            <span class="desc">前置的 04 已具备，尚未排期</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">14</span>
+            <span class="title">三个 Skill</span>
+            <span class="desc">工具接入、插件生成、发布；发布类依赖 09</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+          <li>
+            <span class="no">15</span>
+            <span class="title">打包与部署</span>
+            <span class="desc">依赖 11、12；放在最后</span>
+            <span class="pill todo">○ 未开始</span>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="label">进一步看：验证范围与后续顺序</h2>
+        <details class="card" open>
+          <summary>不同版本的结果，不能混在一起</summary>
+          <ul class="steps">
+            <li>
+              <span>✓</span
+              ><span
+                >7AF3 固定旧候选：Windows 本地个人 Debug 核心有条件接收。<small
+                  >冷启动、安装、调用、取消、升级、回滚、卸载通过；不是完整 Plan
+                  08 或发布版。</small
+                ></span
+              >
+            </li>
+            <li>
+              <span>✓</span
+              ><span
+                >V2：真实来源安装、调用、卸载、存储及正常退出闭环通过。<small
+                  >报告标题中的“V2/v3”是 V2 产品配合第三版操作工具，不是 V3
+                  产品通过。</small
+                ></span
+              >
+            </li>
+            <li>
+              <span>◐</span
+              ><span
+                >V3：F161 修复已构建并核验身份，显示修复尚待真实复验。<small
+                  >代码测试通过；用户手动会话曾离线，不能据此认定最新版本全流程已通过。</small
+                ></span
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="card">
+          <summary>当前问题：哪些修了，哪些仍没关闭</summary>
+          <ul class="steps">
+            <li>
+              <span>✓</span
+              ><span
+                >必要环境和日志修正已通过离线复核。<small
+                  >保留 Windows ACL 必需的 USERNAME；read1
+                  与及时刷新让安全日志在 EOF
+                  前可见，已知阶段按严格格式保留。</small
+                ></span
+              >
+            </li>
+            <li>
+              <span>◐</span
+              ><span
+                >记录写入失败时，日志捕获线程没有完整收尾。<small
+                  >独立模拟确认两条线程在返回时仍活着；这是启动辅助工具
+                  P2，不是新增产品安装故障。</small
+                ></span
+              >
+            </li>
+            <li>
+              <span>○</span
+              ><span
+                >新入口还没有实际连接成功的验证。<small
+                  >环境缺失足以解释必经初始化失败，但没有新真实运行证据证明离线已解决，也不宣布唯一动态根因已证实。</small
+                ></span
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="card">
+          <summary>下一步按什么顺序推进</summary>
+          <ol class="steps">
+            <li>
+              <span>1</span
+              ><span
+                >启动器维护：修复异常出口，补齐 wait / join 的真实终态。</span
+              >
+            </li>
+            <li>
+              <span>2</span
+              ><span
+                >独立验收：原失败探针转绿，正常路径不回退，再交付新入口。</span
+              >
+            </li>
+            <li>
+              <span>3</span
+              ><span
+                >真实冷启动：由日志与画面确认
+                connected；失败则保留明确原因。</span
+              >
+            </li>
+            <li>
+              <span>4</span
+              ><span>V3 显示：检查非空来源、运行版本与当前资源观察一致。</span>
+            </li>
+            <li>
+              <span>5</span
+              ><span
+                >补 Plan 08 矩阵：关窗跨工具调用、系统能力、双语、隔离界面、Mac
+                与公网。</span
+              >
+            </li>
+            <li>
+              <span>6</span
+              ><span
+                >后续排期：09 → 10 → 11 / 12；13 / 14 按前置推进，15
+                完成安装部署验收。<small
+                  >这是待办建议，不是已派单或工期承诺。</small
+                ></span
+              >
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <footer class="note">
+        <p>
+          口径：“已交付”指功能已实现并在 Windows 上通过独立验收，不代表 macOS
+          已验证；收尾清单中仍有 9 条未勾选，多数是因为 macOS 与远端 CI
+          尚未实跑。Plan 08
+          中“已开发”的部分通过的是无界面与自动化测试层面的复核，真实窗口验收仍在进行。
+        </p>
+        <p>
+          依据：<a href="progress-detail.md">2026-11-16 详细进度</a> ·
+          <a href="progress.md">11 月 13 日历史快照</a> ·
+          <a href="08-completion.md">Plan 08 完成矩阵</a> ·
+          <a href="reports/review-plan08-full.md">Plan 08 独立验收报告</a> ·
+          <a href="03-07-closeout.md">Plan 03–07 收尾清单</a> ·
+          <a href="README.md">计划总览</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

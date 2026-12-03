@@ -1,0 +1,2 @@
+    client.add_capability({{local}}, handle_{{name}}, description={{description}}, streaming={{streaming}})
+

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ProtocolVersion": {
+      "description": "两段式协议版本。",
+      "properties": {
+        "major": {
+          "description": "主版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "minor": {
+          "description": "次版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "插件握手协商结果。",
+  "properties": {
+    "protocol": {
+      "$ref": "#/definitions/ProtocolVersion"
+    },
+    "session_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol",
+    "session_id"
+  ],
+  "title": "PluginHelloResult",
+  "type": "object"
+}

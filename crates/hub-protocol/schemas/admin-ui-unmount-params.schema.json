@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "撤销必须匹配发行management会话与frame的上下文。",
+  "properties": {
+    "context_id": {
+      "description": "宿主发行的上下文ID。",
+      "type": "string"
+    },
+    "frame_id": {
+      "description": "发行时绑定的frame标识。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "context_id",
+    "frame_id"
+  ],
+  "title": "AdminUiUnmountParams",
+  "type": "object"
+}

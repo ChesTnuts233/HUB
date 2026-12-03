@@ -1,0 +1,4 @@
+
+def handle_{{name}}(payload: {{alias}}Input) -> {{alias}}Output:
+    raise NotImplementedError({{full}})
+

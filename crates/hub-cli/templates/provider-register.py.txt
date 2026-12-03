@@ -1,0 +1,3 @@
+
+def register(client: Any) -> None:
+{{registrations}}

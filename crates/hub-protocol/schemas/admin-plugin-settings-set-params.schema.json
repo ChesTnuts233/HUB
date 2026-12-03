@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "替换一个普通配置；不派生Debug，以免日志输出用户值。",
+  "properties": {
+    "contribution_id": {
+      "description": "设置贡献ID。",
+      "type": "string"
+    },
+    "expected_revision": {
+      "description": "get时观察到的修订号，0表示尚无保存记录。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "expected_schema": {
+      "description": "get返回的原Schema，以完整JSON等值防同版本Schema变化；不是权限授予。"
+    },
+    "id": {
+      "description": "插件ID。",
+      "type": "string"
+    },
+    "owner_version": {
+      "description": "get时观察到的可信owner版本。",
+      "type": "string"
+    },
+    "value": {
+      "description": "完整替换的普通设置值；不允许凭据字段。"
+    }
+  },
+  "required": [
+    "contribution_id",
+    "expected_revision",
+    "expected_schema",
+    "id",
+    "owner_version",
+    "value"
+  ],
+  "title": "AdminPluginSettingsSetParams",
+  "type": "object"
+}

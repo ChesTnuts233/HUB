@@ -1,0 +1,5 @@
+
+export async function {{function}}(client: HubCaller, payload: {{alias}}Input): Promise<{{alias}}Output> {
+  return await client.invoke({{full}}, payload as HubValue) as {{alias}}Output;
+}
+

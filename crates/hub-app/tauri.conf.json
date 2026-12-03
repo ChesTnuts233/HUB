@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "HUB",
+  "version": "0.1.0",
+  "identifier": "org.makehub.desktop",
+  "build": { "frontendDist": "../../web/hub/dist" },
+  "app": {
+    "windows": [{ "label": "main", "title": "HUB", "width": 1280, "height": 800, "minWidth": 375, "decorations": false, "create": false }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data:; connect-src ipc: http://ipc.localhost; frame-src 'none'; object-src 'none'; base-uri 'none'",
+      "capabilities": [{
+        "identifier": "main-window",
+        "description": "仅主窗口本地应用可监听事件及控制自身自绘窗口；没有shell/fs/http插件权限。",
+        "windows": ["main"],
+        "permissions": [
+          "allow-hub-ui-snapshot",
+          "allow-hub-ui-execute",
+          "core:event:allow-listen",
+          "core:event:allow-unlisten",
+          "core:window:allow-start-dragging",
+          "core:window:allow-minimize",
+          "core:window:allow-toggle-maximize",
+          "core:window:allow-is-maximized",
+          "core:window:allow-close"
+        ]
+      }]
+    }
+  },
+  "bundle": { "active": false }
+}

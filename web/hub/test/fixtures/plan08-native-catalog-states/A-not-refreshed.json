@@ -1,0 +1,22 @@
+{
+  "items": [],
+  "kind": "catalog",
+  "readAtMs": 1794726134647,
+  "sources": [
+    {
+      "attemptedAtMs": null,
+      "config": {
+        "kind": "local",
+        "location": "\\\\?\\D:\\HUB\\target\\test-tmp\\plan08-catalog-state-fixtures-20261115-2f058a91\\ready-stale\\source"
+      },
+      "error": null,
+      "itemCount": 0,
+      "observationId": null,
+      "observedAtMs": null,
+      "revision": "95f4417c-ed91-4dfe-b7ff-bc638d4adf04",
+      "sourceId": "6dcfb9cb-3806-447f-a178-c1fd5157962e",
+      "stale": true,
+      "status": "not-refreshed"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ExtensionPoint": {
+      "enum": [
+        "transport",
+        "runtime",
+        "source",
+        "data_provider",
+        "middleware",
+        "ui",
+        "gateway"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "调用外部插件扩展实现。",
+  "properties": {
+    "extension": {
+      "$ref": "#/definitions/ExtensionPoint"
+    },
+    "implementation_id": {
+      "type": "string"
+    },
+    "input": {
+      "default": null
+    },
+    "operation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "extension",
+    "implementation_id",
+    "operation"
+  ],
+  "title": "ExtensionInvokeParams",
+  "type": "object"
+}

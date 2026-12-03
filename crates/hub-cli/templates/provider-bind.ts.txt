@@ -1,0 +1,2 @@
+  client.capability({{local}}, (payload) => handle_{{name}}(payload as {{alias}}Input) as HubValue, { description: {{description}}, streaming: {{streaming}} });
+

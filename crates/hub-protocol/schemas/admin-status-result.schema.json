@@ -1,0 +1,447 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "AdminPluginStatus": {
+      "properties": {
+        "config_override": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "desired_enabled": {
+          "type": "boolean"
+        },
+        "effective_enabled": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "runtime_state": {
+          "type": "string"
+        },
+        "settings_contributions": {
+          "items": {
+            "$ref": "#/definitions/PluginSettingsDescriptor"
+          },
+          "type": "array"
+        },
+        "settings_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "desired_enabled",
+        "effective_enabled",
+        "id",
+        "runtime_state"
+      ],
+      "type": "object"
+    },
+    "ManagedResourceStatus": {
+      "description": "一次有界状态观察；不启动工具、不提供用户可控PID参数。",
+      "properties": {
+        "items": {
+          "description": "最多128个真实Child记录；已退出/无法验证时明确unknown。",
+          "items": {
+            "$ref": "#/definitions/ToolResourceSample"
+          },
+          "type": "array"
+        },
+        "memory_supported": {
+          "description": "daemon是否具备原句柄内存适配，不保证每个采样成功；旧daemon缺省None。",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "truncated": {
+          "description": "受管记录超过本次采样预算时为true，其余项应呈unknown。",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items",
+        "truncated"
+      ],
+      "type": "object"
+    },
+    "PluginSettingsDescriptor": {
+      "description": "不含Schema/路径/值的普通设置入口。",
+      "properties": {
+        "id": {
+          "description": "可信贡献ID。",
+          "type": "string"
+        },
+        "title": {
+          "description": "可信显示标题。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "type": "object"
+    },
+    "ToolResourceSample": {
+      "description": "单工具当前运行代际的有界资源观察，缺值与真实零值严格区分。",
+      "properties": {
+        "cpu_percent": {
+          "description": "两次Job累计CPU差/单调墙钟差*100，单核100%，树可以超过100%。",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cpu_scope": {
+          "description": "精确为owned-process-tree；外部attached不作本地PID推断。",
+          "type": "string"
+        },
+        "cpu_time_ms": {
+          "description": "实际受管Windows Job累计user+kernel CPU毫秒，含已退出后代。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "memory_bytes": {
+          "description": "实际原Child当前工作集字节，不含后代；不可用为null，不以峰值或0冒充。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "memory_reason": {
+          "description": "静态内存不可用类别。",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memory_scope": {
+          "description": "成功读取时为owned-process；与CPU的Job进程树范围不同。",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "os_started_at_ms": {
+          "description": "当前没有安全OS创建时间适配器时为null，不伪造为观察时间。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "owner_version": {
+          "description": "实际spawn使用的版本，不能由随后磁盘/DB版本猜测。",
+          "type": "string"
+        },
+        "peak_working_set_bytes": {
+          "description": "原Child生命周期峰值工作集字节，与当前工作集独立；旧daemon缺省无字段。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "process_id": {
+          "description": "被持有的Child真实PID，不接受renderer/frame自报。",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "reason": {
+          "description": "静态不可用类别，不带本机路径或任意进程信息。",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runtime_id": {
+          "description": "本次实际Child的独立UUID；同PID重新启动也不复用。",
+          "type": "string"
+        },
+        "sampled_at_ms": {
+          "description": "真实采样的UTC epoch毫秒；CPU间隔使用单调时钟。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "spawn_observed_at_ms": {
+          "description": "spawn成功时宿主观察的UTC epoch毫秒；不是操作系统创建时间。",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "state": {
+          "description": "available / warming-up / unknown；不把unknown显示为0。",
+          "type": "string"
+        },
+        "tool_id": {
+          "description": "真实运行时登记的工具ID。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cpu_scope",
+        "owner_version",
+        "process_id",
+        "runtime_id",
+        "sampled_at_ms",
+        "spawn_observed_at_ms",
+        "state",
+        "tool_id"
+      ],
+      "type": "object"
+    },
+    "UiContributionDescriptor": {
+      "additionalProperties": false,
+      "description": "来自实际运行/安装清单的只读入口；不携带资源/路径/凭据或权限授权。",
+      "properties": {
+        "contribution_id": {
+          "description": "清单贡献ID；同owner内必须唯一。",
+          "type": "string"
+        },
+        "eligible_tool_ids": {
+          "description": "仅 `tool_action` 使用：工具 owner 自身，或插件明确 requires 且实际装配的目标。 此列表只允许选择挂载上下文，调用仍经core实际策略/Schema。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiContributionKind"
+            }
+          ],
+          "description": "可信清单种类，不由iframe自报。"
+        },
+        "owner": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiOwner"
+            }
+          ],
+          "description": "安装归属，插件必须绑定实际启用的完整运行身份。"
+        },
+        "owner_version": {
+          "description": "实际装配并与当前安装一致的版本。",
+          "type": "string"
+        },
+        "title": {
+          "description": "仅普通文本呈现的标题。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "eligible_tool_ids",
+        "kind",
+        "owner",
+        "owner_version",
+        "title"
+      ],
+      "type": "object"
+    },
+    "UiContributionKind": {
+      "description": "已有清单支持的页面入口种类，不代表OS命令或额外权限。",
+      "oneOf": [
+        {
+          "description": "兼容旧面板挂载请求。",
+          "enum": [
+            "panel"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "可信主界面的扩展菜单入口，点击后仍挂载受限页面。",
+          "enum": [
+            "menu"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "工具上下文菜单入口，绑定一个实际安装版本。",
+          "enum": [
+            "tool_action"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UiOwner": {
+      "additionalProperties": false,
+      "description": "宿主从安装目录解析的owner标识，不携带包路径或权限。",
+      "properties": {
+        "id": {
+          "description": "工具或插件ID。",
+          "type": "string"
+        },
+        "kind": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiOwnerKind"
+            }
+          ],
+          "description": "安装类型。"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "UiOwnerKind": {
+      "description": "界面贡献的安装归属类型，工具与插件命名空间不混用。",
+      "oneOf": [
+        {
+          "description": "当前安装工具版本。",
+          "enum": [
+            "tool"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "已登记且实际启用的插件。",
+          "enum": [
+            "plugin"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UiPanelDescriptor": {
+      "additionalProperties": false,
+      "description": "可信宿主所装配当前版本的只读面板声明，不携带入口/路径/调用凭据或授权。",
+      "properties": {
+        "contribution_id": {
+          "description": "来自该版本清单的唯一贡献点标识。",
+          "type": "string"
+        },
+        "owner": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiOwner"
+            }
+          ],
+          "description": "可信安装归属；插件还必须实际启用/运行且完整descriptor一致。"
+        },
+        "owner_version": {
+          "description": "实际装配并与当前登记一致的版本。",
+          "type": "string"
+        },
+        "title": {
+          "description": "清单标题，仅可作文本呈现，不是 HTML。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "owner",
+        "owner_version",
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "connected_tools": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "idle_timeout_ms": {
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "log_level": {
+      "type": "string"
+    },
+    "management_capabilities": {
+      "description": "可选管理操作；旧daemon缺省为空，桌面不能猜测新增操作可用。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "plugins": {
+      "items": {
+        "$ref": "#/definitions/AdminPluginStatus"
+      },
+      "type": "array"
+    },
+    "resource_status": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ManagedResourceStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "受管Child资源观察；旧daemon缺省None，不能推断为零占用。"
+    },
+    "ui_contribution_descriptors": {
+      "description": "新宿主完整入口列表；Some([])区别旧daemon缺失字段，仍不表示启用iframe。",
+      "items": {
+        "$ref": "#/definitions/UiContributionDescriptor"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "ui_contribution_descriptors_error": {
+      "description": "整体有界描述失败的固定类别，不透传路径或凭据。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ui_panel_descriptors": {
+      "description": "只读面板声明；旧daemon缺省空，声明不等于可发行/可挂载能力。",
+      "items": {
+        "$ref": "#/definitions/UiPanelDescriptor"
+      },
+      "type": "array"
+    },
+    "ui_panel_descriptors_error": {
+      "description": "有界描述读取整体失败时使用静态类别，其它状态仍可返回。",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "connected_tools",
+    "idle_timeout_ms",
+    "log_level",
+    "plugins"
+  ],
+  "title": "AdminStatusResult",
+  "type": "object"
+}

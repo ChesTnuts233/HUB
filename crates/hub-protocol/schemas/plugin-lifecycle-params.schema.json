@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "PluginLifecycleAction": {
+      "description": "插件生命周期操作。",
+      "enum": [
+        "start",
+        "stop"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "插件生命周期请求。",
+  "properties": {
+    "action": {
+      "$ref": "#/definitions/PluginLifecycleAction"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "title": "PluginLifecycleParams",
+  "type": "object"
+}

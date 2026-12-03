@@ -1,0 +1,5 @@
+    client.capability(hub_protocol::CapabilityDescriptor { name: {{local}}.into(), description: {{description}}.into(), streaming: {{streaming}} }, |payload, _context| async move {
+        let payload: {{alias}}Input = serde_json::from_value(payload).map_err(|e| hub_protocol::RpcError::business(hub_protocol::ErrorCode::InvalidParams, e.to_string()))?;
+        serde_json::to_value(handle_{{name}}(payload)?).map_err(|e| hub_protocol::RpcError::business(hub_protocol::ErrorCode::InternalError, e.to_string()))
+    });
+

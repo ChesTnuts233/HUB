@@ -1,0 +1,6 @@
+
+export function handle_{{name}}(payload: {{alias}}Input): {{alias}}Output {
+  void payload;
+  throw new Error({{full}});
+}
+

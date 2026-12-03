@@ -1,0 +1,5 @@
+
+pub async fn register(client: &hub_sdk_rust::HubClient) -> Result<serde_json::Value, hub_sdk_rust::SdkError> {
+{{registrations}}    client.register_capabilities().await
+}
+

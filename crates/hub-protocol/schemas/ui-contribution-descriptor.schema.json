@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "UiContributionKind": {
+      "description": "已有清单支持的页面入口种类，不代表OS命令或额外权限。",
+      "oneOf": [
+        {
+          "description": "兼容旧面板挂载请求。",
+          "enum": [
+            "panel"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "可信主界面的扩展菜单入口，点击后仍挂载受限页面。",
+          "enum": [
+            "menu"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "工具上下文菜单入口，绑定一个实际安装版本。",
+          "enum": [
+            "tool_action"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UiOwner": {
+      "additionalProperties": false,
+      "description": "宿主从安装目录解析的owner标识，不携带包路径或权限。",
+      "properties": {
+        "id": {
+          "description": "工具或插件ID。",
+          "type": "string"
+        },
+        "kind": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiOwnerKind"
+            }
+          ],
+          "description": "安装类型。"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "UiOwnerKind": {
+      "description": "界面贡献的安装归属类型，工具与插件命名空间不混用。",
+      "oneOf": [
+        {
+          "description": "当前安装工具版本。",
+          "enum": [
+            "tool"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "已登记且实际启用的插件。",
+          "enum": [
+            "plugin"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "description": "来自实际运行/安装清单的只读入口；不携带资源/路径/凭据或权限授权。",
+  "properties": {
+    "contribution_id": {
+      "description": "清单贡献ID；同owner内必须唯一。",
+      "type": "string"
+    },
+    "eligible_tool_ids": {
+      "description": "仅 `tool_action` 使用：工具 owner 自身，或插件明确 requires 且实际装配的目标。 此列表只允许选择挂载上下文，调用仍经core实际策略/Schema。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "kind": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/UiContributionKind"
+        }
+      ],
+      "description": "可信清单种类，不由iframe自报。"
+    },
+    "owner": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/UiOwner"
+        }
+      ],
+      "description": "安装归属，插件必须绑定实际启用的完整运行身份。"
+    },
+    "owner_version": {
+      "description": "实际装配并与当前安装一致的版本。",
+      "type": "string"
+    },
+    "title": {
+      "description": "仅普通文本呈现的标题。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contribution_id",
+    "eligible_tool_ids",
+    "kind",
+    "owner",
+    "owner_version",
+    "title"
+  ],
+  "title": "UiContributionDescriptor",
+  "type": "object"
+}

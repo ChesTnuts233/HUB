@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ExtensionPoint": {
+      "enum": [
+        "transport",
+        "runtime",
+        "source",
+        "data_provider",
+        "middleware",
+        "ui",
+        "gateway"
+      ],
+      "type": "string"
+    },
+    "PluginImplementationDescriptor": {
+      "description": "插件声明的扩展实现。",
+      "properties": {
+        "extension": {
+          "$ref": "#/definitions/ExtensionPoint"
+        },
+        "id": {
+          "type": "string"
+        },
+        "priority": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "extension",
+        "id",
+        "priority"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "插件启动时提交的实现声明。",
+  "properties": {
+    "implementations": {
+      "items": {
+        "$ref": "#/definitions/PluginImplementationDescriptor"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "implementations"
+  ],
+  "title": "PluginDescribeParams",
+  "type": "object"
+}

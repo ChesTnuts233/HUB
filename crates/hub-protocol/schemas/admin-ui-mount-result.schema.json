@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "UiContributionKind": {
+      "description": "已有清单支持的页面入口种类，不代表OS命令或额外权限。",
+      "oneOf": [
+        {
+          "description": "兼容旧面板挂载请求。",
+          "enum": [
+            "panel"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "可信主界面的扩展菜单入口，点击后仍挂载受限页面。",
+          "enum": [
+            "menu"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "工具上下文菜单入口，绑定一个实际安装版本。",
+          "enum": [
+            "tool_action"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UiToolContext": {
+      "additionalProperties": false,
+      "description": "显式选中的已安装工具上下文；不是caller身份或新增授权。",
+      "properties": {
+        "toolId": {
+          "description": "实际工具ID，工具owner只可绑定自身；插件还须有明确requires目标。",
+          "type": "string"
+        },
+        "version": {
+          "description": "必须与 `DataProvider` current 及 daemon 装配版本一致。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "toolId",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "仅送达native的发行结果，不能透传iframe或公开快照。",
+  "properties": {
+    "allowed_capabilities": {
+      "description": "清单与已安装版本匹配的能力；实际调用还受core策略与Schema约束。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "caller_id": {
+      "description": "独立审计身份，不是工具provider或管理身份。",
+      "type": "string"
+    },
+    "context_id": {
+      "description": "宿主随机上下文ID。",
+      "type": "string"
+    },
+    "contribution_kind": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/UiContributionKind"
+        }
+      ],
+      "description": "实际清单种类；旧daemon缺省panel，不得当menu成功。"
+    },
+    "entry": {
+      "description": "包内相对入口，不是本机绝对路径。",
+      "type": "string"
+    },
+    "frame_id": {
+      "description": "绑定的frame标识。",
+      "type": "string"
+    },
+    "host": {
+      "description": "单次握手的回环地址。",
+      "type": "string"
+    },
+    "owner_version": {
+      "description": "可信当前安装版本。",
+      "type": "string"
+    },
+    "port": {
+      "description": "本次临时监听端口。",
+      "format": "uint16",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "token": {
+      "description": "仅发往可信native的独立单次握手凭据，不是daemon或tool token。",
+      "type": "string"
+    },
+    "tool_context": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UiToolContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "发行时绑定的工具上下文。"
+    }
+  },
+  "required": [
+    "allowed_capabilities",
+    "caller_id",
+    "context_id",
+    "entry",
+    "frame_id",
+    "host",
+    "owner_version",
+    "port",
+    "token"
+  ],
+  "title": "AdminUiMountResult",
+  "type": "object"
+}

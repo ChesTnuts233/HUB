@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "capability": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "capability"
+  ],
+  "title": "CatalogDescribeParams",
+  "type": "object"
+}

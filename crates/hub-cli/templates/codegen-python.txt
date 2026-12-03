@@ -1,0 +1,3 @@
+"""生成的 SDK 桩；业务处理器需按清单 Schema 实现，重复生成拒绝覆盖。"""
+from typing import __TYPING_IMPORTS__
+

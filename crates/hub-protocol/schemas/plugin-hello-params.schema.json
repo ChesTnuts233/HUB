@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ProtocolVersion": {
+      "description": "两段式协议版本。",
+      "properties": {
+        "major": {
+          "description": "主版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "minor": {
+          "description": "次版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "外部插件启动后用于身份确认的握手参数。",
+  "properties": {
+    "plugin_id": {
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "#/definitions/ProtocolVersion"
+    },
+    "token": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "plugin_id",
+    "protocol",
+    "token",
+    "version"
+  ],
+  "title": "PluginHelloParams",
+  "type": "object"
+}

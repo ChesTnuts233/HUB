@@ -1,0 +1,22 @@
+[package]
+name = "hub-rust-daemon-example"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+hub-sdk-rust = { path = "../../crates/hub-sdk-rust" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
+
+[workspace]
+
+# 独立 workspace 不继承根 profile；与主仓库保持相同空间策略。
+[profile.dev]
+debug = 1
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

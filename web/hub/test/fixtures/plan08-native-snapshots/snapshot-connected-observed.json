@@ -1,0 +1,547 @@
+{
+  "activeCalls": [],
+  "calls": [],
+  "connectedTools": [
+    "com.example.snapshot"
+  ],
+  "operations": [
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:54.352Z",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000001",
+      "output": {
+        "id": "com.example.snapshot",
+        "message": "已安装 com.example.snapshot 1.0.0",
+        "ok": true,
+        "restartRequired": true,
+        "version": "1.0.0"
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:53.844Z",
+      "status": "completed",
+      "toolId": null,
+      "type": "tool.install"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:54.636Z",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000002",
+      "output": {
+        "applyState": "stopped",
+        "contributionId": "guard",
+        "kind": "plugin-settings-updated",
+        "ownerVersion": "1.0.0",
+        "pluginId": "com.example.snapshot-plugin",
+        "restartRequired": false,
+        "revision": 1
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:54.624Z",
+      "status": "completed",
+      "toolId": null,
+      "type": "plugin.settings.set"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:54.802Z",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000003",
+      "output": {
+        "config_override": null,
+        "desired_enabled": true,
+        "effective_enabled": true,
+        "error": null,
+        "id": "com.example.snapshot-plugin",
+        "runtime_state": "running",
+        "settings_contributions": [
+          {
+            "id": "guard",
+            "title": "Fixture Guard"
+          }
+        ]
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:54.686Z",
+      "status": "completed",
+      "toolId": null,
+      "type": "plugin.set-enabled"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:55.066Z",
+      "id": "00000000-0000-4000-8000-000000000004",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000004",
+      "output": {
+        "id": "com.example.snapshot",
+        "state": "running"
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:54.855Z",
+      "status": "completed",
+      "toolId": "com.example.snapshot",
+      "type": "tool.start"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:57.863Z",
+      "id": "00000000-0000-4000-8000-000000000005",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000005",
+      "output": {
+        "kind": "catalog-source-added",
+        "revision": "b0700ba9-f60c-47ca-bdae-4cc981a9e8e2",
+        "sourceId": "1ddf2b4c-4ace-4572-8714-653e4e902c96",
+        "status": "not-refreshed"
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:57.850Z",
+      "status": "completed",
+      "toolId": null,
+      "type": "catalog.source.add"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:57.996Z",
+      "id": "00000000-0000-4000-8000-000000000006",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000006",
+      "output": {
+        "attemptedAtMs": 1794704877985,
+        "cached": false,
+        "error": null,
+        "itemCount": 1,
+        "kind": "catalog-refreshed",
+        "observationId": "478eccca-f995-4755-b117-09d5007f6f15",
+        "observedAtMs": 1794704877985,
+        "revision": "ccc9651c-e611-4c22-8170-6993b76fbe5e",
+        "sourceId": "1ddf2b4c-4ace-4572-8714-653e4e902c96",
+        "stale": false,
+        "status": "ready"
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:57.902Z",
+      "status": "completed",
+      "toolId": null,
+      "type": "catalog.refresh"
+    },
+    {
+      "cancelReason": "transaction-not-cancellable",
+      "cancellable": false,
+      "capability": null,
+      "error": null,
+      "finishedAt": "2026-11-15T01:07:58.124Z",
+      "id": "00000000-0000-4000-8000-000000000007",
+      "invocationId": null,
+      "operationId": "00000000-0000-4000-8000-000000000007",
+      "output": {
+        "availableCount": 0,
+        "cached": false,
+        "installedVersion": "1.0.0",
+        "kind": "update-checked",
+        "latestVersion": "1.0.0",
+        "toolId": "com.example.snapshot",
+        "updateAvailable": false,
+        "updateCheck": {
+          "checkedAt": 1794704878124,
+          "error": null,
+          "expiresAt": 1794704938124,
+          "status": "current"
+        }
+      },
+      "phase": "completed",
+      "startedAt": "2026-11-15T01:07:58.043Z",
+      "status": "completed",
+      "toolId": "com.example.snapshot",
+      "type": "tool.check-update"
+    }
+  ],
+  "plugins": [
+    {
+      "description": "",
+      "error": null,
+      "extension": "",
+      "id": "com.example.snapshot-plugin",
+      "name": "com.example.snapshot-plugin",
+      "runtimeState": "running",
+      "settingsContributions": [
+        {
+          "id": "guard",
+          "title": "Fixture Guard"
+        }
+      ],
+      "settingsError": null,
+      "state": "enabled",
+      "version": ""
+    }
+  ],
+  "sequence": 34,
+  "sessionId": "d6d3a0e5-3bea-4ab3-9e9c-24142b44ed72",
+  "settings": {
+    "capabilities": [
+      "catalog.get",
+      "catalog.source.add",
+      "catalog.source.remove",
+      "catalog.refresh",
+      "catalog.set-preferences",
+      "snapshot.refresh",
+      "tool.invoke",
+      "call.cancel",
+      "call.logs",
+      "tool.install",
+      "tool.upgrade",
+      "tool.check-update",
+      "tool.rollback",
+      "tool.uninstall",
+      "plugin.set-enabled",
+      "storage.gc",
+      "settings.update",
+      "settings.set-language",
+      "directory.get",
+      "directory.set-preferences",
+      "tool.start",
+      "tool.open-folder",
+      "app.request-exit",
+      "app.exit",
+      "storage.usage",
+      "autostart.get",
+      "autostart.set",
+      "credential.status",
+      "credential.save",
+      "credential.remove",
+      "plugin.settings.get",
+      "plugin.settings.set"
+    ],
+    "catalog": {
+      "errorCount": 0,
+      "explicitRefreshOnly": true,
+      "freshnessMs": 300000,
+      "itemCount": 1,
+      "maximumCachedBytes": 1048576,
+      "maximumCachedItems": 10000,
+      "maximumSourceItems": 1000,
+      "maximumSources": 32,
+      "notRefreshedCount": 0,
+      "refreshThrottleMs": 15000,
+      "sourceCount": 1,
+      "staleSourceCount": 0,
+      "state": "loaded"
+    },
+    "configuredLogLevel": "info",
+    "customUi": {
+      "contributionSource": "all-kinds",
+      "contributionsError": null,
+      "enabled": false,
+      "isolation": "pending-webview-verification",
+      "nativeImplemented": true
+    },
+    "idleTimeoutMs": 900000,
+    "installSources": [
+      "local",
+      "github",
+      "catalog"
+    ],
+    "language": "en",
+    "languageError": null,
+    "logLevel": "info",
+    "resourceMonitoring": {
+      "cpuNormalization": "single-core",
+      "cpuSource": "windows-job",
+      "maxSamples": 128,
+      "memoryKind": "working-set",
+      "memoryPeakField": "peakWorkingSetBytes",
+      "memoryScope": "owned-process",
+      "memorySupported": true,
+      "minimumIntervalMs": 1000,
+      "osStartTimeSupported": false,
+      "supported": true,
+      "truncated": false
+    },
+    "status": "connected",
+    "storagePath": "\\\\?\\D:\\HUB\\target\\test-tmp\\plan08-native-snapshots-20261115-52cf2080\\home",
+    "storageUsage": {
+      "atomicSnapshot": false,
+      "byteSemantics": "logical-per-path",
+      "cooperativeBudgetMs": 2000,
+      "elapsedMs": 4,
+      "finishedAtMs": 1794704878042,
+      "items": [
+        {
+          "directories": 7,
+          "files": 7,
+          "key": "store",
+          "logicalBytes": 2844877,
+          "observedBytes": 2844877,
+          "reason": null,
+          "rejected": 0,
+          "state": "complete"
+        },
+        {
+          "directories": 3,
+          "files": 6,
+          "key": "tools",
+          "logicalBytes": 2845748,
+          "observedBytes": 2845748,
+          "reason": null,
+          "rejected": 0,
+          "state": "complete"
+        },
+        {
+          "directories": 0,
+          "files": 4,
+          "key": "data",
+          "logicalBytes": 151704,
+          "observedBytes": 151704,
+          "reason": null,
+          "rejected": 0,
+          "state": "complete"
+        },
+        {
+          "directories": 0,
+          "files": 0,
+          "key": "plugins",
+          "logicalBytes": 0,
+          "observedBytes": 0,
+          "reason": null,
+          "rejected": 0,
+          "state": "missing"
+        },
+        {
+          "directories": 0,
+          "files": 0,
+          "key": "logs",
+          "logicalBytes": 0,
+          "observedBytes": 0,
+          "reason": null,
+          "rejected": 0,
+          "state": "complete"
+        },
+        {
+          "directories": 0,
+          "files": 0,
+          "key": "desktop",
+          "logicalBytes": 0,
+          "observedBytes": 0,
+          "reason": null,
+          "rejected": 0,
+          "state": "missing"
+        }
+      ],
+      "kind": "storage-usage",
+      "maximumDepth": 32,
+      "maximumEntries": 100000,
+      "observedBytes": 5842329,
+      "scope": [
+        "store",
+        "tools",
+        "data",
+        "plugins",
+        "logs",
+        "desktop"
+      ],
+      "stale": true,
+      "startedAtMs": 1794704878037,
+      "state": "complete",
+      "usedBytes": 5842329,
+      "visitedEntries": 27
+    },
+    "storageUsedBytes": null
+  },
+  "status": "connected",
+  "tools": [
+    {
+      "canUpgrade": true,
+      "capabilities": [
+        {
+          "description": "",
+          "inputSchema": {
+            "properties": {
+              "mode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          },
+          "name": "run",
+          "outputSchema": {
+            "type": "object"
+          }
+        }
+      ],
+      "category": "",
+      "configuration": {
+        "editable": false,
+        "reason": "tool-settings-schema-not-declared",
+        "schemaAvailable": false
+      },
+      "dependencies": [],
+      "description": "Native serialization contract fixture",
+      "id": "com.example.snapshot",
+      "installedVersions": [
+        {
+          "current": true,
+          "installedAt": null,
+          "version": "1.0.0"
+        }
+      ],
+      "latestVersion": "1.0.0",
+      "name": "Snapshot fixture",
+      "preference": {
+        "order": 0,
+        "pinned": false,
+        "visible": true
+      },
+      "publisher": null,
+      "resources": {
+        "cpuPercent": 0.0,
+        "cpuScope": "owned-process-tree",
+        "cpuTimeMs": 15,
+        "memoryBytes": 7467008,
+        "memoryReason": null,
+        "memoryScope": "owned-process",
+        "memoryState": "available",
+        "osStartedAtMs": null,
+        "ownerVersion": "1.0.0",
+        "peakWorkingSetBytes": 7467008,
+        "processId": 45856,
+        "reason": null,
+        "runtimeId": "0aaffcd5-994b-4544-99a3-040e9f5ed281",
+        "sampledAtMs": 1794704877877,
+        "spawnObservedAtMs": 1794704875038,
+        "state": "available"
+      },
+      "restartRequired": false,
+      "source": {
+        "authMode": "auto",
+        "kind": "local",
+        "location": "\\\\?\\D:\\HUB\\target\\test-tmp\\plan08-native-snapshots-20261115-52cf2080\\tool-source",
+        "revision": null
+      },
+      "state": "installed",
+      "updateAvailable": false,
+      "updateCheck": {
+        "checkedAt": 1794704878124,
+        "error": null,
+        "expiresAt": 1794704938124,
+        "status": "current"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "uiContributions": [
+    {
+      "contributionId": "main",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [],
+      "kind": "panel",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot",
+        "kind": "tool"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "panel",
+      "title": "Snapshot panel"
+    },
+    {
+      "contributionId": "menu",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [],
+      "kind": "menu",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot",
+        "kind": "tool"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "main-menu",
+      "title": "Snapshot menu"
+    },
+    {
+      "contributionId": "action",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [
+        "com.example.snapshot"
+      ],
+      "kind": "tool_action",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot",
+        "kind": "tool"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "tool-context",
+      "title": "Snapshot tool_action"
+    },
+    {
+      "contributionId": "main",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [],
+      "kind": "panel",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot-plugin",
+        "kind": "plugin"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "panel",
+      "title": "Snapshot panel"
+    },
+    {
+      "contributionId": "menu",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [],
+      "kind": "menu",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot-plugin",
+        "kind": "plugin"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "main-menu",
+      "title": "Snapshot menu"
+    },
+    {
+      "contributionId": "action",
+      "disabledReason": "isolation-pending",
+      "eligibleToolIds": [
+        "com.example.snapshot"
+      ],
+      "kind": "tool_action",
+      "mountable": false,
+      "owner": {
+        "id": "com.example.snapshot-plugin",
+        "kind": "plugin"
+      },
+      "ownerVersion": "1.0.0",
+      "placement": "tool-context",
+      "title": "Snapshot tool_action"
+    }
+  ]
+}

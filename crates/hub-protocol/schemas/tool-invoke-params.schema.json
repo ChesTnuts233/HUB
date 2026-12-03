@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "capability": {
+      "type": "string"
+    },
+    "input": true,
+    "invocation_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "capability",
+    "input",
+    "invocation_id"
+  ],
+  "title": "ToolInvokeParams",
+  "type": "object"
+}

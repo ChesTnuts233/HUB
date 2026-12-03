@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "显式get结果，不进入普通status/snapshot或操作终态日志。",
+  "properties": {
+    "apply_state": {
+      "description": "running-current/restart-required/stopped三种实际应用状态。",
+      "type": "string"
+    },
+    "contribution_id": {
+      "description": "设置贡献ID。",
+      "type": "string"
+    },
+    "id": {
+      "description": "插件ID。",
+      "type": "string"
+    },
+    "owner_version": {
+      "description": "当前可信清单版本。",
+      "type": "string"
+    },
+    "restart_required": {
+      "description": "插件正在运行且其实际启动配置/Schema与当前期望不同。",
+      "type": "boolean"
+    },
+    "revision": {
+      "description": "实际普通值与Schema整体原子记录的修订号。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "saved_version": {
+      "description": "先前保存时的版本；未保存时为空。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema": {
+      "description": "当前包内Schema。"
+    },
+    "schema_matches": {
+      "description": "保存时的 JSON Schema 是否等于当前定义。",
+      "type": "boolean"
+    },
+    "valid": {
+      "description": "保存值是否满足当前Schema。",
+      "type": "boolean"
+    },
+    "value": {
+      "description": "当前保存值，不自动填default或丢弃未知旧字段。"
+    }
+  },
+  "required": [
+    "apply_state",
+    "contribution_id",
+    "id",
+    "owner_version",
+    "restart_required",
+    "revision",
+    "schema",
+    "schema_matches",
+    "valid",
+    "value"
+  ],
+  "title": "AdminPluginSettingsResult",
+  "type": "object"
+}

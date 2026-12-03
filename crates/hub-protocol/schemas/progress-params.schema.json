@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "invocation_id": {
+      "type": "string"
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "progress": {
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "invocation_id",
+    "progress"
+  ],
+  "title": "ProgressParams",
+  "type": "object"
+}

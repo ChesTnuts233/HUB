@@ -1,5 +1,6 @@
 [workspace]
 resolver = "2"
+exclude = ["vendor/wry-0.53.5"]
 members = [
   "crates/hub-protocol",
   "crates/hub-core",
@@ -15,13 +16,16 @@ members = [
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-license = "UNLICENSED"
+license = "MIT"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
-tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread", "net"] }
+tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread", "net", "sync", "time", "process", "signal", "fs"] }
+async-trait = "0.1"
+tokio-util = { version = "0.7", features = ["rt"] }
+uuid = { version = "1", features = ["v4", "serde"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -30,3 +34,16 @@ missing_docs = "warn"
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
+
+# 减少本地 MSVC 符号和增量目录；完整调试可按需用环境变量覆盖。
+[profile.dev]
+debug = 1
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
+
+# 仅修补已锁定Wry的Windows主frame脚本/IPC边界；来源与差异见docs/wry-windows-patch.md。
+[patch.crates-io]
+wry = { path = "vendor/wry-0.53.5", version = "=0.53.5" }

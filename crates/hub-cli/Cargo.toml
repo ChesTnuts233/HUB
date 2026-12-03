@@ -4,5 +4,58 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+autobins = false
+
+[features]
+test-hooks = ["hub-cas/test-hooks", "hub-plugins/test-hooks"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+hub-protocol = { path = "../hub-protocol" }
+hub-cas = { path = "../hub-cas" }
+hub-core = { path = "../hub-core" }
+hub-plugins = { path = "../hub-plugins" }
+tokio.workspace = true
+tokio-util.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+toml = "0.8"
+uuid.workspace = true
+semver = "1"
+
+[dev-dependencies]
+ed25519-dalek = "2"
+flate2 = "1"
+tar = "0.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[lib]
+name = "hub_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hub"
+path = "src/main.rs"
+
+[[bin]]
+name = "hubd"
+path = "src/bin/hubd.rs"
+
+[[bin]]
+name = "hub-shim"
+path = "src/bin/hub-shim.rs"
+
+[[bin]]
+name = "hub_cli_external_plugin_fixture"
+path = "src/bin/external_plugin_fixture.rs"
+
+[[bin]]
+name = "hub_cli_external_tool_fixture"
+path = "src/bin/external_tool_fixture.rs"
+
+[[example]]
+name = "signature_fixture"
+path = "tests/fixtures/signature_fixture.rs"
 [lints]
 workspace = true

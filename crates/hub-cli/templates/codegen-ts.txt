@@ -1,0 +1,5 @@
+// 生成的 SDK 桩；结构类型允许现有 SDK 直接接入。
+export type HubValue = null | boolean | number | string | HubValue[] | { [key: string]: HubValue };
+export interface HubCaller { invoke(capability: string, input: HubValue): Promise<HubValue> }
+export interface HubProvider { capability(name: string, handler: (payload: HubValue) => HubValue | Promise<HubValue>, metadata: {description: string; streaming: boolean}): void; registerCapabilities(): Promise<HubValue> }
+

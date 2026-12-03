@@ -1,0 +1,7 @@
+
+pub async fn {{function}}(client: &hub_sdk_rust::HubClient, payload: {{alias}}Input) -> Result<{{alias}}Output, hub_sdk_rust::SdkError> {
+    let input = serde_json::to_value(payload).map_err(|e| hub_sdk_rust::SdkError::Protocol(e.to_string()))?;
+    let output = client.call({{full}}, input, std::time::Duration::from_secs(300)).await?;
+    serde_json::from_value(output).map_err(|e| hub_sdk_rust::SdkError::Protocol(e.to_string()))
+}
+

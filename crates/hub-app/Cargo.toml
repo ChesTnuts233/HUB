@@ -4,5 +4,35 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+
+[features]
+default = []
+desktop = ["dep:tauri", "dep:tauri-build"]
+
+[dependencies]
+hub-sdk-rust = { path = "../hub-sdk-rust" }
+hub-protocol = { path = "../hub-protocol" }
+hub-plugins = { path = "../hub-plugins" }
+hub-core = { path = "../hub-core" }
+hub-cli = { path = "../hub-cli" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+url = "2"
+toml = "0.8"
+tauri = { version = "=2.8.5", optional = true, features = ["tray-icon"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[build-dependencies]
+tauri-build = { version = "=2.4.1", optional = true }
+
+[[bin]]
+name = "hub-app"
+path = "src/main.rs"
+required-features = ["desktop"]
+
 [lints]
 workspace = true

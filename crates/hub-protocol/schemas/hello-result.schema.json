@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ProtocolVersion": {
+      "description": "两段式协议版本。",
+      "properties": {
+        "major": {
+          "description": "主版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "minor": {
+          "description": "次版本。",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "version": {
+      "$ref": "#/definitions/ProtocolVersion"
+    }
+  },
+  "required": [
+    "session_id",
+    "version"
+  ],
+  "title": "HelloResult",
+  "type": "object"
+}

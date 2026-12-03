@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "JSON-RPC 标准错误码及 HUB 业务错误码。",
+  "oneOf": [
+    {
+      "description": "JSON 解析错误。",
+      "enum": [
+        "ParseError"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "无效请求。",
+      "enum": [
+        "InvalidRequest"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "方法不存在。",
+      "enum": [
+        "MethodNotFound"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "参数无效。",
+      "enum": [
+        "InvalidParams"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "内部错误。",
+      "enum": [
+        "InternalError"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "工具不存在。",
+      "enum": [
+        "ToolNotFound"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "能力不存在。",
+      "enum": [
+        "CapabilityNotFound"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "权限不足。",
+      "enum": [
+        "PermissionDenied"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "调用超时。",
+      "enum": [
+        "Timeout"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "调用已取消。",
+      "enum": [
+        "Cancelled"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "工具启动失败。",
+      "enum": [
+        "ToolStartFailed"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "工具异常退出。",
+      "enum": [
+        "ToolCrashed"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "工具当前不可用。",
+      "enum": [
+        "ToolUnavailable"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "协议主版本不兼容。",
+      "enum": [
+        "ProtocolVersionMismatch"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "离线时无法完成操作。",
+      "enum": [
+        "OfflineUnavailable"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "JSON Schema 校验失败。",
+      "enum": [
+        "SchemaValidationFailed"
+      ],
+      "type": "string"
+    }
+  ],
+  "title": "ErrorCode"
+}

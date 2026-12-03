@@ -1,0 +1,11 @@
+# 原样保存的native serde_json快照，用SHA256验证来源；不能格式化改写。
+web/hub/test/fixtures/plan08-native-snapshots/snapshot-offline.json
+web/hub/test/fixtures/plan08-native-snapshots/snapshot-connected-initial.json
+web/hub/test/fixtures/plan08-native-snapshots/snapshot-connected-observed.json
+
+# 原生 catalog.get 生产导出；测试按原始SHA256验证，不得格式化改写。
+web/hub/test/fixtures/plan08-native-catalog-states/A-not-refreshed.json
+web/hub/test/fixtures/plan08-native-catalog-states/B-ready-candidate.json
+web/hub/test/fixtures/plan08-native-catalog-states/C-first-error.json
+web/hub/test/fixtures/plan08-native-catalog-states/D-ready-empty.json
+web/hub/test/fixtures/plan08-native-catalog-states/E-error-retained-candidate.json

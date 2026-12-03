@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "显式选中的已安装工具上下文；不是caller身份或新增授权。",
+  "properties": {
+    "toolId": {
+      "description": "实际工具ID，工具owner只可绑定自身；插件还须有明确requires目标。",
+      "type": "string"
+    },
+    "version": {
+      "description": "必须与 `DataProvider` current 及 daemon 装配版本一致。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "toolId",
+    "version"
+  ],
+  "title": "UiToolContext",
+  "type": "object"
+}

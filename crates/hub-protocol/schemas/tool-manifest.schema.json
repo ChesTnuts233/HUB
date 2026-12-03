@@ -1,0 +1,302 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Dependencies": {
+      "properties": {
+        "python": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tools": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "EventConfig": {
+      "properties": {
+        "publishes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subscribes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ProvidedCapability": {
+      "properties": {
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "streaming": {
+          "default": false,
+          "type": "boolean"
+        },
+        "suggest_ai": {
+          "default": false,
+          "type": "boolean"
+        },
+        "timeout_ms": {
+          "default": null,
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "input",
+        "name",
+        "output"
+      ],
+      "type": "object"
+    },
+    "RequiredCapability": {
+      "properties": {
+        "capability": {
+          "type": "string"
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "version"
+      ],
+      "type": "object"
+    },
+    "RunMode": {
+      "enum": [
+        "oneshot",
+        "daemon",
+        "attached"
+      ],
+      "type": "string"
+    },
+    "RuntimeConfig": {
+      "properties": {
+        "entry": {
+          "type": "string"
+        },
+        "host": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_versions": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/definitions/RuntimeKind"
+        },
+        "max_concurrency": {
+          "default": null,
+          "format": "uint",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mode": {
+          "$ref": "#/definitions/RunMode"
+        },
+        "python": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transport": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RuntimeTransport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "entry",
+        "kind",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "RuntimeKind": {
+      "enum": [
+        "python",
+        "exe",
+        "node",
+        "dcc"
+      ],
+      "type": "string"
+    },
+    "RuntimeTransport": {
+      "enum": [
+        "tcp",
+        "stdio"
+      ],
+      "type": "string"
+    },
+    "ToolInfo": {
+      "properties": {
+        "category": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platforms": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "UiContribution": {
+      "properties": {
+        "entry": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "dependencies": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Dependencies"
+        }
+      ],
+      "default": {
+        "python": [],
+        "tools": []
+      }
+    },
+    "events": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/EventConfig"
+        }
+      ],
+      "default": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "provides": {
+      "default": [],
+      "items": {
+        "$ref": "#/definitions/ProvidedCapability"
+      },
+      "type": "array"
+    },
+    "requires": {
+      "default": [],
+      "items": {
+        "$ref": "#/definitions/RequiredCapability"
+      },
+      "type": "array"
+    },
+    "runtime": {
+      "$ref": "#/definitions/RuntimeConfig"
+    },
+    "tool": {
+      "$ref": "#/definitions/ToolInfo"
+    },
+    "ui": {
+      "items": {
+        "$ref": "#/definitions/UiContribution"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "runtime",
+    "tool"
+  ],
+  "title": "ToolManifest",
+  "type": "object"
+}

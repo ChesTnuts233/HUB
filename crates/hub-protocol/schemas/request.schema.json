@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "RequestId": {
+      "anyOf": [
+        {
+          "description": "整数标识。",
+          "format": "int64",
+          "type": "integer"
+        },
+        {
+          "description": "字符串标识。",
+          "type": "string"
+        }
+      ],
+      "description": "请求 ID。"
+    }
+  },
+  "description": "JSON-RPC 请求。",
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RequestId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "请求 ID；通知必须省略。"
+    },
+    "jsonrpc": {
+      "description": "固定为 2.0。",
+      "type": "string"
+    },
+    "method": {
+      "description": "方法名。",
+      "type": "string"
+    },
+    "params": {
+      "description": "方法参数。"
+    }
+  },
+  "required": [
+    "jsonrpc",
+    "method"
+  ],
+  "title": "Request_for_AnyValue",
+  "type": "object"
+}

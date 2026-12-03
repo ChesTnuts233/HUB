@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "description": "整数标识。",
+      "format": "int64",
+      "type": "integer"
+    },
+    {
+      "description": "字符串标识。",
+      "type": "string"
+    }
+  ],
+  "description": "请求 ID。",
+  "title": "RequestId"
+}

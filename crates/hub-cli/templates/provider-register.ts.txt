@@ -1,0 +1,5 @@
+
+export async function register(client: HubProvider): Promise<HubValue> {
+{{registrations}}  return client.registerCapabilities();
+}
+

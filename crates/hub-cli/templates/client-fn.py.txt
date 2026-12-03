@@ -1,0 +1,4 @@
+
+def {{function}}(client: Any, payload: {{alias}}Input) -> {{alias}}Output:
+    return cast({{alias}}Output, client.call({{full}}, payload))
+

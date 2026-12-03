@@ -6,7 +6,7 @@
 
 ## 前置
 
-Plan 03。开工前向需求方确认首批支持的 DCC 软件（`architecture.md` 第 12 节）。
+Plan 03。当前范围不包含任何宿主专用 DCC adapter；通用协议、`attached` 模式元数据和主线程调度抽象仍在范围内。
 
 ## 范围
 
@@ -17,6 +17,7 @@ Plan 03。开工前向需求方确认首批支持的 DCC 软件（`architecture.
   - 启动时写 `<HUB_HOME>/run/endpoint.json`，内容为端口、引导令牌、进程号、协议版本；文件权限限制为当前用户可读（Windows 上设置 ACL，macOS 上设为 0600）。
   - 退出时删除该文件；启动时发现残留文件且对应进程已不存在，则覆盖。
 - **stdio**：HUB 拉起的子进程可通过标准输入输出通信，此时子进程的日志必须走标准错误。
+  - 工具清单 `runtime.transport = "stdio"` 选择该通道；缺省 `tcp` 保持外部/attached 工具连接方式。
 
 ### 令牌
 
@@ -31,11 +32,9 @@ Plan 03。开工前向需求方确认首批支持的 DCC 软件（`architecture.
   - 环境按依赖集合的哈希命名，依赖完全相同的工具复用同一个环境。
   - uv 可执行文件由 HUB 自带或首次使用时下载，路径可配置。
 - **exe**：直接启动清单指定的可执行文件，按平台选择入口。
-- **dcc**：
-  - 每个宿主软件一个适配器，负责定位已安装的宿主、判断版本、把工具的启动脚本部署到宿主的启动目录。
-  - 工具在宿主内启动后主动连接 HUB。
-  - 调用到来时工具未连接：按配置选择拉起宿主，或返回 `TOOL_UNAVAILABLE`。
-  - 首批适配器按确认后的 DCC 清单实现，默认为 Maya 和 Blender。
+- **attached/DCC 通用协议**：
+  - `attached` 工具使用 endpoint 发现信息主动连接 HUB，按清单中的 host/version metadata 校验。
+  - 当前计划不定位、安装或拉起具体 DCC 宿主，也不向宿主启动目录部署脚本；没有在线 attached 工具时返回 `TOOL_UNAVAILABLE`。
 - 三种启动模式（第 6.2 节）的进程管理：
   - `oneshot`：调用结束后进程应自行退出，超过宽限时间则强制结束。
   - `daemon`：空闲超时回收；崩溃后下次调用时重新拉起。
@@ -48,7 +47,7 @@ Plan 03。开工前向需求方确认首批支持的 DCC 软件（`architecture.
 
 ## 交付物
 
-- `hub-plugins` 下的 `transport-tcp`、`transport-stdio`、`runtime-python`、`runtime-exe`、`runtime-dcc` 五个 crate。
+- `hub-plugins` 下的 TCP、stdio 传输和通用 Python/Node/exe 进程运行时；`attached` 以通用连接方式支持，不单独提供宿主适配 crate。
 - `docs/dcc-adapters.md`：如何新增一个宿主适配器。
 
 ## 验收标准
@@ -58,4 +57,4 @@ Plan 03。开工前向需求方确认首批支持的 DCC 软件（`architecture.
 - 两个依赖相同的 Python 工具只创建一个虚拟环境。
 - 错误令牌、未安装的工具 id 的连接被拒绝。
 - HUB 进程被强制结束后，它拉起的子进程不残留。
-- DCC 适配器：有宿主软件的环境下手动验证一次调用，并把步骤和结果写进交付说明；CI 中用模拟宿主进程覆盖连接流程。
+- 通用 attached 流程以模拟外部宿主进程覆盖连接、注册和调用；不要求安装任何 DCC 软件或实现宿主专用 adapter。

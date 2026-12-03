@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "invocation_id": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invocation_id",
+    "level",
+    "message"
+  ],
+  "title": "LogParams",
+  "type": "object"
+}

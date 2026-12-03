@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "JSON-RPC 错误对象。",
+  "properties": {
+    "code": {
+      "description": "错误码。",
+      "format": "int32",
+      "type": "integer"
+    },
+    "data": {
+      "description": "可选结构化错误详情。"
+    },
+    "message": {
+      "description": "可读消息。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "title": "RpcError",
+  "type": "object"
+}

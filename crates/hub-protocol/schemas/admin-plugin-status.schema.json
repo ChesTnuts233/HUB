@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "PluginSettingsDescriptor": {
+      "description": "不含Schema/路径/值的普通设置入口。",
+      "properties": {
+        "id": {
+          "description": "可信贡献ID。",
+          "type": "string"
+        },
+        "title": {
+          "description": "可信显示标题。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "config_override": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "desired_enabled": {
+      "type": "boolean"
+    },
+    "effective_enabled": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "runtime_state": {
+      "type": "string"
+    },
+    "settings_contributions": {
+      "items": {
+        "$ref": "#/definitions/PluginSettingsDescriptor"
+      },
+      "type": "array"
+    },
+    "settings_error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "desired_enabled",
+    "effective_enabled",
+    "id",
+    "runtime_state"
+  ],
+  "title": "AdminPluginStatus",
+  "type": "object"
+}

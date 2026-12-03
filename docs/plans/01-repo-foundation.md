@@ -15,7 +15,7 @@
 - Python SDK 目录 `sdks/python`，用 `pyproject.toml` 管理，配置 ruff 和 pytest。
 - 工具链固定：`rust-toolchain.toml`、`.nvmrc` 或 `package.json` 的 `engines`、`.python-version`。
 - 持续集成（GitHub Actions）：Windows 和 macOS 两个平台上跑格式检查、lint、构建、测试；Rust、前端、Python 分成独立任务并启用缓存。
-- 根目录文件：`README.md`、`.gitignore`、`.editorconfig`、`LICENSE`（许可证类型向需求方确认，未确认前先不放）、`CONTRIBUTING.md`。
+- 根目录文件：`README.md`、`.gitignore`、`.editorconfig`、`LICENSE`（采用需求方确认的 MIT）、`CONTRIBUTING.md`。
 - 一个统一的任务入口（`justfile` 或 `cargo xtask`），提供 `fmt`、`lint`、`test`、`build` 四个命令，本地与 CI 调用同一套。
 - 初始化 Git 仓库并做首次提交。
 

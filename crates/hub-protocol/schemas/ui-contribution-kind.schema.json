@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "已有清单支持的页面入口种类，不代表OS命令或额外权限。",
+  "oneOf": [
+    {
+      "description": "兼容旧面板挂载请求。",
+      "enum": [
+        "panel"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "可信主界面的扩展菜单入口，点击后仍挂载受限页面。",
+      "enum": [
+        "menu"
+      ],
+      "type": "string"
+    },
+    {
+      "description": "工具上下文菜单入口，绑定一个实际安装版本。",
+      "enum": [
+        "tool_action"
+      ],
+      "type": "string"
+    }
+  ],
+  "title": "UiContributionKind"
+}

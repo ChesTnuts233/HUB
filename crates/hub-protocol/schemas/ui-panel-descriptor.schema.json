@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "UiOwner": {
+      "additionalProperties": false,
+      "description": "宿主从安装目录解析的owner标识，不携带包路径或权限。",
+      "properties": {
+        "id": {
+          "description": "工具或插件ID。",
+          "type": "string"
+        },
+        "kind": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UiOwnerKind"
+            }
+          ],
+          "description": "安装类型。"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "UiOwnerKind": {
+      "description": "界面贡献的安装归属类型，工具与插件命名空间不混用。",
+      "oneOf": [
+        {
+          "description": "当前安装工具版本。",
+          "enum": [
+            "tool"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "已登记且实际启用的插件。",
+          "enum": [
+            "plugin"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "description": "可信宿主所装配当前版本的只读面板声明，不携带入口/路径/调用凭据或授权。",
+  "properties": {
+    "contribution_id": {
+      "description": "来自该版本清单的唯一贡献点标识。",
+      "type": "string"
+    },
+    "owner": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/UiOwner"
+        }
+      ],
+      "description": "可信安装归属；插件还必须实际启用/运行且完整descriptor一致。"
+    },
+    "owner_version": {
+      "description": "实际装配并与当前登记一致的版本。",
+      "type": "string"
+    },
+    "title": {
+      "description": "清单标题，仅可作文本呈现，不是 HTML。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contribution_id",
+    "owner",
+    "owner_version",
+    "title"
+  ],
+  "title": "UiPanelDescriptor",
+  "type": "object"
+}

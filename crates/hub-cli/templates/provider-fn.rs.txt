@@ -1,0 +1,5 @@
+
+pub fn handle_{{name}}(_payload: {{alias}}Input) -> Result<{{alias}}Output, hub_protocol::RpcError> {
+    Err(hub_protocol::RpcError::business(hub_protocol::ErrorCode::MethodNotFound, {{full}}))
+}
+

@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "单工具当前运行代际的有界资源观察，缺值与真实零值严格区分。",
+  "properties": {
+    "cpu_percent": {
+      "description": "两次Job累计CPU差/单调墙钟差*100，单核100%，树可以超过100%。",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cpu_scope": {
+      "description": "精确为owned-process-tree；外部attached不作本地PID推断。",
+      "type": "string"
+    },
+    "cpu_time_ms": {
+      "description": "实际受管Windows Job累计user+kernel CPU毫秒，含已退出后代。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "memory_bytes": {
+      "description": "实际原Child当前工作集字节，不含后代；不可用为null，不以峰值或0冒充。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "memory_reason": {
+      "description": "静态内存不可用类别。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "memory_scope": {
+      "description": "成功读取时为owned-process；与CPU的Job进程树范围不同。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "os_started_at_ms": {
+      "description": "当前没有安全OS创建时间适配器时为null，不伪造为观察时间。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "owner_version": {
+      "description": "实际spawn使用的版本，不能由随后磁盘/DB版本猜测。",
+      "type": "string"
+    },
+    "peak_working_set_bytes": {
+      "description": "原Child生命周期峰值工作集字节，与当前工作集独立；旧daemon缺省无字段。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "process_id": {
+      "description": "被持有的Child真实PID，不接受renderer/frame自报。",
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "reason": {
+      "description": "静态不可用类别，不带本机路径或任意进程信息。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_id": {
+      "description": "本次实际Child的独立UUID；同PID重新启动也不复用。",
+      "type": "string"
+    },
+    "sampled_at_ms": {
+      "description": "真实采样的UTC epoch毫秒；CPU间隔使用单调时钟。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "spawn_observed_at_ms": {
+      "description": "spawn成功时宿主观察的UTC epoch毫秒；不是操作系统创建时间。",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "state": {
+      "description": "available / warming-up / unknown；不把unknown显示为0。",
+      "type": "string"
+    },
+    "tool_id": {
+      "description": "真实运行时登记的工具ID。",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cpu_scope",
+    "owner_version",
+    "process_id",
+    "runtime_id",
+    "sampled_at_ms",
+    "spawn_observed_at_ms",
+    "state",
+    "tool_id"
+  ],
+  "title": "ToolResourceSample",
+  "type": "object"
+}

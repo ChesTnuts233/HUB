@@ -1,0 +1,4 @@
+[build]
+# 相对本配置所在 .cargo 的父目录（仓库根），也支持从子目录构建。
+# CARGO_TARGET_DIR 或 --target-dir 可显式覆盖；同一目录的 gate 应串行运行。
+target-dir = "target/c04-target"
