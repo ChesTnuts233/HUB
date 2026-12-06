@@ -48,6 +48,7 @@ export const desktopCommands = {
 export interface DesktopSnapshotWire {
   status: "connected" | "offline" | "unavailable";
   appVersion?: string;
+  debugBuild?: boolean;
   sessionId: string;
   sequence: number;
   connectedTools: string[];
@@ -181,6 +182,7 @@ export function mapDesktopSnapshot(wire: DesktopSnapshotWire): HubSnapshot {
       (typeof wire.appVersion !== "string" ||
         wire.appVersion.length === 0 ||
         wire.appVersion.length > 64)) ||
+    (wire.debugBuild !== undefined && typeof wire.debugBuild !== "boolean") ||
     typeof wire.sessionId !== "string" ||
     !Number.isSafeInteger(wire.sequence) ||
     !Array.isArray(wire.connectedTools) ||
@@ -282,6 +284,7 @@ export function mapDesktopSnapshot(wire: DesktopSnapshotWire): HubSnapshot {
   return {
     status: wire.status,
     ...(wire.appVersion === undefined ? {} : { appVersion: wire.appVersion }),
+    ...(wire.debugBuild === undefined ? {} : { debugBuild: wire.debugBuild }),
     sessionId: wire.sessionId,
     sequence: wire.sequence,
     connectedToolIds: [...wire.connectedTools],

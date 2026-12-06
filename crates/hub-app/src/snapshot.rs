@@ -10,6 +10,7 @@ use std::time::Duration;
 pub struct DesktopSnapshot {
     status: &'static str,
     app_version: &'static str,
+    debug_build: bool,
     session_id: String,
     sequence: u64,
     active_calls: Vec<Value>,
@@ -115,7 +116,7 @@ impl DesktopBridge {
             })).collect();
             let engine_logs = crate::engine_logs::read_recent(&self.home);
             let (session_id,sequence,active_calls,operations)=self.session.snapshot();
-            Ok(DesktopSnapshot { status:"connected", app_version: env!("CARGO_PKG_VERSION"), session_id,sequence,active_calls,operations,connected_tools: status.connected_tools, tools, calls, engine_logs, plugins, ui_contributions, settings })
+            Ok(DesktopSnapshot { status:"connected", app_version: env!("CARGO_PKG_VERSION"), debug_build: cfg!(debug_assertions), session_id,sequence,active_calls,operations,connected_tools: status.connected_tools, tools, calls, engine_logs, plugins, ui_contributions, settings })
         }.await;
         client.close().await;
         if let Ok(view) = &result {
@@ -140,6 +141,7 @@ impl DesktopBridge {
         let mut view = cached.unwrap_or_else(|| DesktopSnapshot {
             status: "offline",
             app_version: env!("CARGO_PKG_VERSION"),
+            debug_build: cfg!(debug_assertions),
             session_id,
             sequence: 0,
             active_calls: Vec::new(),
@@ -171,6 +173,7 @@ impl DesktopBridge {
         DesktopSnapshot {
             status: "offline",
             app_version: env!("CARGO_PKG_VERSION"),
+            debug_build: cfg!(debug_assertions),
             session_id,
             sequence,
             active_calls,
@@ -760,6 +763,7 @@ mod tests {
             *bridge.snapshot_cache.lock().unwrap() = Some(DesktopSnapshot {
                 status: "connected",
                 app_version: env!("CARGO_PKG_VERSION"),
+                debug_build: cfg!(debug_assertions),
                 session_id,
                 sequence,
                 active_calls: vec![],

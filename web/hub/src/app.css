@@ -38,10 +38,30 @@
 
 .window-titlebar__center {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: var(--space-1);
   padding-inline: var(--space-3);
+}
+
+.window-titlebar__brand-icon {
+  flex: 0 0 auto;
+  display: block;
+  pointer-events: none;
+}
+
+.window-titlebar__debug-badge {
+  padding: 1px 5px;
+  border: 1px solid var(--color-warning-border);
+  border-radius: 999px;
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  pointer-events: none;
 }
 
 .window-titlebar__name {

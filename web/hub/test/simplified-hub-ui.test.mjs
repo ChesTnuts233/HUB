@@ -205,11 +205,13 @@ test("mapDesktopSnapshot accepts optional appVersion and engineLogs and rejects 
 
   const legacyMapped = mapDesktopSnapshot(baseWire);
   assert.equal(legacyMapped.appVersion, undefined);
+  assert.equal(legacyMapped.debugBuild, undefined);
   assert.equal(legacyMapped.engineLogs, undefined);
 
   const enrichedMapped = mapDesktopSnapshot({
     ...baseWire,
     appVersion: "0.1.0",
+    debugBuild: true,
     engineLogs: [
       {
         id: "engine-log-0",
@@ -221,6 +223,7 @@ test("mapDesktopSnapshot accepts optional appVersion and engineLogs and rejects 
     ],
   });
   assert.equal(enrichedMapped.appVersion, "0.1.0");
+  assert.equal(enrichedMapped.debugBuild, true);
   assert.equal(enrichedMapped.engineLogs?.length, 1);
   assert.equal(enrichedMapped.engineLogs?.[0].source, "hubd");
 
@@ -237,8 +240,9 @@ test("mapDesktopSnapshot accepts optional appVersion and engineLogs and rejects 
 test("simplified App shell renders custom titlebar, unified navigation, copyable Add Tool action, and bottom Console without redundant chrome", () => {
   const html = renderToStaticMarkup(createElement(App));
 
-  // 自绘窗口标题栏：最左侧刷新、居中 HUB + 右下角小字版本
+  // 自绘窗口标题栏：最左侧刷新、居中品牌图标 + HUB + 右下角小字版本
   assert.match(html, /class="window-titlebar"/);
+  assert.match(html, /class="window-titlebar__brand-icon"/);
   assert.match(html, /刷新/);
   assert.match(html, />HUB</);
   assert.match(html, />v0\.1\.0</);

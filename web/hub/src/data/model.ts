@@ -404,6 +404,7 @@ export interface HubEngineLogEntry {
 export interface HubSnapshot {
   status: HubStatus;
   appVersion?: string;
+  debugBuild?: boolean;
   sessionId: string;
   sequence: number;
   tools: HubTool[];

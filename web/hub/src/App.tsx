@@ -2170,6 +2170,7 @@ export default function App() {
     <div className="window-frame">
       <WindowTitlebar
         appVersion={appVersion}
+        debugBuild={Boolean(snapshot.debugBuild)}
         desktopRuntime={desktopRuntime}
         maximized={windowMaximized}
         refreshing={windowRefreshing || providerMode === "loading"}
@@ -2466,8 +2467,88 @@ export default function App() {
   );
 }
 
+function HubBrandMark({ debug }: { debug: boolean }) {
+  return (
+    <svg
+      className={
+        "window-titlebar__brand-icon" +
+        (debug ? " window-titlebar__brand-icon--debug" : "")
+      }
+      viewBox="0 0 512 512"
+      width={18}
+      height={18}
+      aria-hidden="true"
+    >
+      <rect
+        x="28"
+        y="28"
+        width="456"
+        height="456"
+        rx="102"
+        fill={debug ? "#D97706" : "#1E56C5"}
+      />
+      {debug ? (
+        <rect
+          x="36"
+          y="36"
+          width="440"
+          height="440"
+          rx="96"
+          fill="#FACC15"
+          fillOpacity="0.34"
+          stroke="#FEF08A"
+          strokeWidth="18"
+        />
+      ) : null}
+      <g
+        stroke={debug ? "#FEF9C3" : "#CAEAFF"}
+        strokeWidth="34"
+        strokeLinecap="round"
+      >
+        <line x1="110" y1="256" x2="220" y2="256" />
+        <line x1="272" y1="241" x2="392" y2="148" />
+        <line x1="272" y1="271" x2="392" y2="364" />
+      </g>
+      <rect
+        x="60"
+        y="221"
+        width="70"
+        height="70"
+        rx="22"
+        fill={debug ? "#FDE047" : "#7DD3FC"}
+      />
+      <circle cx="402" cy="141" r="36" fill={debug ? "#FFFBEB" : "#F8FAFC"} />
+      <rect
+        x="368"
+        y="337"
+        width="68"
+        height="68"
+        rx="22"
+        fill={debug ? "#FDE68A" : "#5EEAD4"}
+      />
+      <polygon
+        points="330,256 288,329 204,329 162,256 204,183 288,183"
+        fill={debug ? "#FFFBEB" : "#FFFFFF"}
+      />
+      <polygon
+        points="298,256 272,301 220,301 194,256 220,211 272,211"
+        fill={debug ? "#92400E" : "#143D96"}
+      />
+      <path
+        d="M222 256H259M244 236L266 256L244 276"
+        stroke={debug ? "#FFFBEB" : "#FFFFFF"}
+        strokeWidth="18"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 function WindowTitlebar({
   appVersion,
+  debugBuild = false,
   desktopRuntime,
   maximized,
   refreshing,
@@ -2476,6 +2557,7 @@ function WindowTitlebar({
   onMaximizedChange,
 }: {
   appVersion: string;
+  debugBuild?: boolean;
   desktopRuntime: boolean;
   maximized: boolean;
   refreshing: boolean;
@@ -2547,12 +2629,18 @@ function WindowTitlebar({
         </button>
       </div>
       <div className="window-titlebar__center" data-tauri-drag-region>
+        <HubBrandMark debug={debugBuild} />
         <span className="window-titlebar__name" data-tauri-drag-region>
           HUB
         </span>
         <span className="window-titlebar__version" data-tauri-drag-region>
           v{appVersion}
         </span>
+        {debugBuild ? (
+          <span className="window-titlebar__debug-badge" data-tauri-drag-region>
+            DEV
+          </span>
+        ) : null}
       </div>
       <div className="window-titlebar__right">
         <button

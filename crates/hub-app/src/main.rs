@@ -195,10 +195,24 @@ fn ui_scheme(
         responder.respond(response);
     });
 }
+fn app_icon() -> tauri::image::Image<'static> {
+    #[cfg(debug_assertions)]
+    {
+        tauri::include_image!("icons/icon-debug.png")
+    }
+    #[cfg(not(debug_assertions))]
+    {
+        tauri::include_image!("icons/icon.png")
+    }
+}
+
 fn install_tray(app: &tauri::App, language: desktop_language::Language) -> tauri::Result<()> {
-    let icon = app.default_window_icon().cloned().ok_or_else(|| {
-        std::io::Error::new(std::io::ErrorKind::NotFound, "HUB托盘默认图标不可用")
-    })?;
+    let icon = app_icon();
+    let tooltip = if cfg!(debug_assertions) {
+        "HUB (Debug)"
+    } else {
+        "HUB"
+    };
     let text = TrayText {
         language,
         ..TrayText::default()
@@ -211,7 +225,7 @@ fn install_tray(app: &tauri::App, language: desktop_language::Language) -> tauri
     let menu = tauri::menu::Menu::with_items(app, &[&status, &updates, &open, &quit])?;
     let tray = tauri::tray::TrayIconBuilder::with_id("hub-tray")
         .icon(icon)
-        .tooltip("HUB")
+        .tooltip(tooltip)
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(move |app, event| {
@@ -309,8 +323,9 @@ fn main() {
                     let _ = app_handle.emit_to("main", "hub-ui-event", event);
                 }),
             ));
-            // 显式指定WebView缓存，隔离测试不会写当前用户的浏览器数据目录。
+            // 显式指定WebView缓存与构建对应图标（正式版蓝色/Debug黄色蒙版）。
             tauri::WebviewWindowBuilder::from_config(app, &app.config().app.windows[0])?
+                .icon(app_icon())?
                 .data_directory(bridge.home().join("desktop/webview"))
                 .on_navigation(trusted_app_origin)
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)

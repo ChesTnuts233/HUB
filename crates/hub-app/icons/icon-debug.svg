@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hub-dbg-bg" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="55%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#92400E" />
+    </linearGradient>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#hub-dbg-bg)" />
+  <rect x="34" y="34" width="444" height="444" rx="96" stroke="#FEF08A" stroke-width="12" stroke-opacity="0.92" />
+  <circle cx="251" cy="242" r="156" stroke="#FEF9C3" stroke-opacity="0.24" stroke-width="9" />
+  <g stroke="#FEF3C7" stroke-width="29" stroke-linecap="round">
+    <line x1="110" y1="242" x2="220" y2="242" />
+    <line x1="272" y1="227" x2="392" y2="138" />
+    <line x1="272" y1="257" x2="392" y2="346" />
+  </g>
+  <rect x="63" y="210" width="64" height="64" rx="20" fill="#FDE047" />
+  <circle cx="95" cy="242" r="11" fill="#78350F" />
+  <circle cx="402" cy="131" r="33" fill="#FFFBEB" />
+  <circle cx="402" cy="131" r="13" fill="#B45309" />
+  <rect x="371" y="326" width="62" height="62" rx="20" fill="#FDE68A" />
+  <rect x="390" y="345" width="24" height="24" rx="7" fill="#78350F" />
+  <polygon points="328,242 287,313 205,313 164,242 205,171 287,171" fill="#FFFBEB" stroke="#FDE047" stroke-width="6" stroke-linejoin="round" />
+  <polygon points="299,242 273,287 219,287 193,242 219,197 273,197" fill="#92400E" />
+  <path d="M222 242H259M244 222L266 242L244 262" stroke="#FFFBEB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="156" y="408" width="200" height="62" rx="31" fill="#261705" fill-opacity="0.94" stroke="#FDE047" stroke-width="6" />
+  <text x="256" y="451" text-anchor="middle" fill="#FDE047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="800" font-size="36" letter-spacing="4">DEV</text>
+</svg>
