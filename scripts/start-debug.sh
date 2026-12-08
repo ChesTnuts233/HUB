@@ -2,6 +2,12 @@
 # macOS / Linux Debug 启动入口：自动停止同仓库旧 Debug 实例、按需编译前端与 Rust 二进制并启动 HUB 桌面端。
 set -euo pipefail
 
+for extra_bin in /opt/homebrew/bin /usr/local/bin "$HOME/.cargo/bin"; do
+  if [[ -d "$extra_bin" && ":$PATH:" != *":$extra_bin:"* ]]; then
+    export PATH="$extra_bin:$PATH"
+  fi
+done
+
 NO_BUILD=0
 CHECK_ONLY=0
 HUB_HOME_ARG=""
@@ -61,15 +67,16 @@ APP_BIN="$BINARY_ROOT/debug/hub-app"
 HUB_BIN="$BINARY_ROOT/debug/hub"
 HUBD_BIN="$BINARY_ROOT/debug/hubd"
 SHIM_BIN="$BINARY_ROOT/debug/hub-shim"
+MAC_DEBUG_BUNDLE="$TARGET_ROOT/local-debug/HUB-Debug.app"
 
-echo "项目：$PROJECT_ROOT"
-echo "HUB_HOME：$DEBUG_HOME（持久调试数据，重复启动保留）"
-echo "程序：$APP_BIN"
+echo "项目：${PROJECT_ROOT}"
+echo "HUB_HOME：${DEBUG_HOME}（持久调试数据，重复启动保留）"
+echo "程序：${APP_BIN}"
 
 stop_existing_debug_instances() {
   local pids=""
   if command -v pgrep >/dev/null 2>&1; then
-    pids="$(pgrep -f "$BINARY_ROOT/debug/hub-(app|d)" || true)"
+    pids="$(pgrep -f "($BINARY_ROOT/debug|$MAC_DEBUG_BUNDLE/Contents/MacOS)/hub-(app|d)" || true)"
   fi
   if [[ -z "$pids" ]]; then
     return 0
@@ -101,7 +108,7 @@ stop_existing_debug_instances
 
 run_pnpm() {
   if command -v pnpm >/dev/null 2>&1; then
-    pnpm "$@"
+    npm_config_manage_package_manager_versions=false pnpm "$@"
   elif command -v corepack >/dev/null 2>&1; then
     corepack pnpm "$@"
   else
@@ -113,7 +120,7 @@ run_pnpm() {
 if [[ "$NO_BUILD" -eq 1 ]]; then
   for bin_path in "$HUB_BIN" "$HUBD_BIN" "$SHIM_BIN" "$APP_BIN"; do
     if [[ ! -x "$bin_path" ]]; then
-      echo "缺少现有构建：$bin_path；请去掉 --no-build 完成构建。" >&2
+      echo "缺少现有构建：${bin_path}；请去掉 --no-build 完成构建。" >&2
       exit 2
     fi
   done
@@ -139,8 +146,10 @@ else
     run_pnpm install --frozen-lockfile
   fi
 
-  echo "执行：pnpm --filter @hub/desktop-ui build"
-  run_pnpm --filter @hub/desktop-ui build
+  echo "执行：构建 @hub/desktop-ui"
+  if ! run_pnpm --filter @hub/desktop-ui build 2>/dev/null; then
+    npm --prefix "$PROJECT_ROOT/web/hub" run build
+  fi
 
   echo "执行：cargo build --locked -p hub-cli --bin hub --bin hubd --bin hub-shim"
   CARGO_TARGET_DIR="$BINARY_ROOT" cargo build --locked -p hub-cli --bin hub --bin hubd --bin hub-shim
@@ -159,6 +168,52 @@ LOG_DIR="$TARGET_ROOT/local-debug/logs/$STAMP"
 LAUNCH_DIR="$TARGET_ROOT/local-debug/launches"
 mkdir -p "$LOG_DIR" "$LAUNCH_DIR" "$TARGET_ROOT/test-tmp"
 
+LAUNCH_BIN="$APP_BIN"
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  BUNDLE_CONTENTS="$MAC_DEBUG_BUNDLE/Contents"
+  mkdir -p "$BUNDLE_CONTENTS/MacOS" "$BUNDLE_CONTENTS/Resources"
+  for bin_name in hub-app hub hubd hub-shim; do
+    ln -f "$BINARY_ROOT/debug/$bin_name" "$BUNDLE_CONTENTS/MacOS/$bin_name" 2>/dev/null \
+      || cp -f "$BINARY_ROOT/debug/$bin_name" "$BUNDLE_CONTENTS/MacOS/$bin_name"
+  done
+  if [[ -f "$PROJECT_ROOT/crates/hub-app/icons/icon-debug.icns" ]]; then
+    cp -f "$PROJECT_ROOT/crates/hub-app/icons/icon-debug.icns" "$BUNDLE_CONTENTS/Resources/icon-debug.icns"
+  fi
+  cat >"$BUNDLE_CONTENTS/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>zh_CN</string>
+  <key>CFBundleDisplayName</key>
+  <string>HUB (Debug)</string>
+  <key>CFBundleExecutable</key>
+  <string>hub-app</string>
+  <key>CFBundleIconFile</key>
+  <string>icon-debug.icns</string>
+  <key>CFBundleIdentifier</key>
+  <string>org.makehub.desktop.debug</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>HUB Debug</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1.0</string>
+  <key>CFBundleVersion</key>
+  <string>0.1.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+</dict>
+</plist>
+PLIST
+  touch "$MAC_DEBUG_BUNDLE"
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$MAC_DEBUG_BUNDLE" >/dev/null 2>&1 || true
+  LAUNCH_BIN="$BUNDLE_CONTENTS/MacOS/hub-app"
+fi
+
 env -u HUB_GITHUB_TOKEN \
     -u HUB_SOURCE \
     -u HUB_GITHUB_API_BASE \
@@ -171,7 +226,7 @@ env -u HUB_GITHUB_TOKEN \
     HUB_HOME="$DEBUG_HOME" \
     TMPDIR="$TARGET_ROOT/test-tmp" \
     RUST_BACKTRACE=1 \
-    nohup "$APP_BIN" >"$LOG_DIR/app.stdout.log" 2>"$LOG_DIR/app.stderr.log" </dev/null &
+    nohup "$LAUNCH_BIN" >"$LOG_DIR/app.stdout.log" 2>"$LOG_DIR/app.stderr.log" </dev/null &
 APP_PID=$!
 
 sleep 1.2
@@ -184,7 +239,7 @@ fi
 cat >"$LAUNCH_DIR/latest.json" <<EOF
 {
   "processId": $APP_PID,
-  "binary": "$APP_BIN",
+  "binary": "$LAUNCH_BIN",
   "hubHome": "$DEBUG_HOME",
   "startedAtUtc": "$STAMP",
   "logDir": "$LOG_DIR"

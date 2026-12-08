@@ -5,6 +5,8 @@ fn main() {
         for icon in [
             "icons/icon.ico",
             "icons/icon-debug.ico",
+            "icons/icon.icns",
+            "icons/icon-debug.icns",
             "icons/icon.png",
             "icons/icon-debug.png",
         ] {

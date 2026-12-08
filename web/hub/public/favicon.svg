@@ -1,30 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="hub-bg" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2B6EE8" />
-      <stop offset="52%" stop-color="#1947A8" />
-      <stop offset="100%" stop-color="#0B2154" />
+    <linearGradient id="hub-bg" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#223357" />
+      <stop offset="52%" stop-color="#142240" />
+      <stop offset="100%" stop-color="#0B1121" />
     </linearGradient>
-    <linearGradient id="hub-rim" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.48" />
-      <stop offset="100%" stop-color="#040C22" stop-opacity="0.45" />
+    <radialGradient id="hub-glow" cx="256" cy="250" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0B1121" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hub-rim" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.5" />
     </linearGradient>
   </defs>
-  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#hub-bg)" />
-  <rect x="31" y="31" width="450" height="450" rx="99" stroke="url(#hub-rim)" stroke-width="6" />
-  <circle cx="251" cy="256" r="156" stroke="#BAE6FD" stroke-opacity="0.17" stroke-width="9" />
-  <g stroke="#CAEAFF" stroke-width="29" stroke-linecap="round">
-    <line x1="110" y1="256" x2="220" y2="256" />
-    <line x1="272" y1="241" x2="392" y2="148" />
-    <line x1="272" y1="271" x2="392" y2="364" />
+  <rect x="32" y="32" width="448" height="448" rx="100" fill="url(#hub-bg)" />
+  <rect x="32" y="32" width="448" height="448" rx="100" fill="url(#hub-glow)" />
+  <rect x="35" y="35" width="442" height="442" rx="97" stroke="url(#hub-rim)" stroke-width="6" />
+  <g stroke-linejoin="round">
+    <polygon points="256.0,127.8 159.9,183.3 170.8,189.6 256.0,140.4" fill="#5791E6" />
+    <polygon points="256.0,127.8 256.0,140.4 341.2,189.6 352.1,183.3" fill="#73ABF2" />
+    <polygon points="367.0,320.1 367.0,209.1 356.1,215.4 356.1,313.8" fill="#4073C9" />
+    <polygon points="367.0,320.1 356.1,313.8 270.9,363.0 270.9,375.6" fill="#3663BA" />
+    <polygon points="145.0,320.1 241.1,375.6 241.1,363.0 155.9,313.8" fill="#477DD4" />
+    <polygon points="145.0,320.1 155.9,313.8 155.9,215.4 145.0,209.1" fill="#69A1ED" />
+    <polygon points="256.0,80.9 119.2,159.9 159.9,183.3 256.0,127.8" fill="#FFFFFF" />
+    <polygon points="256.0,80.9 256.0,127.8 352.1,183.3 392.8,159.9" fill="#DEF0FF" />
+    <polygon points="407.6,343.6 407.6,185.6 367.0,209.1 367.0,320.1" fill="#CFE6FF" />
+    <polygon points="407.6,343.6 367.0,320.1 270.9,375.6 270.9,422.5" fill="#8FBFF7" />
+    <polygon points="104.4,343.6 241.1,422.5 241.1,375.6 145.0,320.1" fill="#A6D1FA" />
+    <polygon points="104.4,343.6 145.0,320.1 145.0,209.1 104.4,185.6" fill="#F0FAFF" />
+    <polygon points="256.0,201.4 208.7,228.7 256.0,256.0 303.3,228.7" fill="#FFFFFF" />
+    <polygon points="303.3,283.3 303.3,228.7 256.0,256.0 256.0,310.6" fill="#70ADF5" />
+    <polygon points="208.7,283.3 256.0,310.6 256.0,256.0 208.7,228.7" fill="#C4E3FF" />
   </g>
-  <rect x="63" y="224" width="64" height="64" rx="20" fill="#7DD3FC" />
-  <circle cx="95" cy="256" r="11" fill="#123884" />
-  <circle cx="402" cy="141" r="33" fill="#F8FAFC" />
-  <circle cx="402" cy="141" r="13" fill="#1E56C5" />
-  <rect x="371" y="340" width="62" height="62" rx="20" fill="#5EEAD4" />
-  <rect x="390" y="359" width="24" height="24" rx="7" fill="#0D4754" />
-  <polygon points="328,256 287,327 205,327 164,256 205,185 287,185" fill="#FFFFFF" stroke="#E0F2FE" stroke-width="6" stroke-linejoin="round" />
-  <polygon points="299,256 273,301 219,301 193,256 219,211 273,211" fill="#143D96" />
-  <path d="M222 256H259M244 236L266 256L244 276" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

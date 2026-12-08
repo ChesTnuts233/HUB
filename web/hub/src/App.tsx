@@ -2480,12 +2480,12 @@ function HubBrandMark({ debug }: { debug: boolean }) {
       aria-hidden="true"
     >
       <rect
-        x="28"
-        y="28"
-        width="456"
-        height="456"
-        rx="102"
-        fill={debug ? "#D97706" : "#1E56C5"}
+        x="32"
+        y="32"
+        width="448"
+        height="448"
+        rx="100"
+        fill={debug ? "#A86405" : "#142240"}
       />
       {debug ? (
         <rect
@@ -2495,53 +2495,85 @@ function HubBrandMark({ debug }: { debug: boolean }) {
           height="440"
           rx="96"
           fill="#FACC15"
-          fillOpacity="0.34"
-          stroke="#FEF08A"
-          strokeWidth="18"
+          fillOpacity="0.18"
+          stroke="#FDE047"
+          strokeWidth="14"
         />
-      ) : null}
-      <g
-        stroke={debug ? "#FEF9C3" : "#CAEAFF"}
-        strokeWidth="34"
-        strokeLinecap="round"
-      >
-        <line x1="110" y1="256" x2="220" y2="256" />
-        <line x1="272" y1="241" x2="392" y2="148" />
-        <line x1="272" y1="271" x2="392" y2="364" />
+      ) : (
+        <rect
+          x="35"
+          y="35"
+          width="442"
+          height="442"
+          rx="97"
+          fill="none"
+          stroke="#93C5FD"
+          strokeOpacity="0.32"
+          strokeWidth="10"
+        />
+      )}
+      <g strokeLinejoin="round">
+        <polygon
+          points="256.0,127.8 159.9,183.3 170.8,189.6 256.0,140.4"
+          fill={debug ? "#ECC944" : "#5791E6"}
+        />
+        <polygon
+          points="256.0,127.8 256.0,140.4 341.2,189.6 352.1,183.3"
+          fill={debug ? "#F0D663" : "#73ABF2"}
+        />
+        <polygon
+          points="367.0,320.1 367.0,209.1 356.1,215.4 356.1,313.8"
+          fill={debug ? "#E7B823" : "#4073C9"}
+        />
+        <polygon
+          points="367.0,320.1 356.1,313.8 270.9,363.0 270.9,375.6"
+          fill={debug ? "#E3AA16" : "#3663BA"}
+        />
+        <polygon
+          points="145.0,320.1 241.1,375.6 241.1,363.0 155.9,313.8"
+          fill={debug ? "#E9BE2D" : "#477DD4"}
+        />
+        <polygon
+          points="145.0,320.1 155.9,313.8 155.9,215.4 145.0,209.1"
+          fill={debug ? "#EED157" : "#69A1ED"}
+        />
+        <polygon
+          points="256.0,80.9 119.2,159.9 159.9,183.3 256.0,127.8"
+          fill={debug ? "#FFFCDE" : "#FFFFFF"}
+        />
+        <polygon
+          points="256.0,80.9 256.0,127.8 352.1,183.3 392.8,159.9"
+          fill={debug ? "#FEF5C5" : "#DEF0FF"}
+        />
+        <polygon
+          points="407.6,343.6 407.6,185.6 367.0,209.1 367.0,320.1"
+          fill={debug ? "#FCF1B6" : "#CFE6FF"}
+        />
+        <polygon
+          points="407.6,343.6 367.0,320.1 270.9,375.6 270.9,422.5"
+          fill={debug ? "#F4DF7E" : "#8FBFF7"}
+        />
+        <polygon
+          points="104.4,343.6 241.1,422.5 241.1,375.6 145.0,320.1"
+          fill={debug ? "#F7E796" : "#A6D1FA"}
+        />
+        <polygon
+          points="104.4,343.6 145.0,320.1 145.0,209.1 104.4,185.6"
+          fill={debug ? "#FFFAD4" : "#F0FAFF"}
+        />
+        <polygon
+          points="256.0,201.4 208.7,228.7 256.0,256.0 303.3,228.7"
+          fill={debug ? "#FFFCDE" : "#FFFFFF"}
+        />
+        <polygon
+          points="303.3,283.3 303.3,228.7 256.0,256.0 256.0,310.6"
+          fill={debug ? "#F0D765" : "#70ADF5"}
+        />
+        <polygon
+          points="208.7,283.3 256.0,310.6 256.0,256.0 208.7,228.7"
+          fill={debug ? "#FBEFB1" : "#C4E3FF"}
+        />
       </g>
-      <rect
-        x="60"
-        y="221"
-        width="70"
-        height="70"
-        rx="22"
-        fill={debug ? "#FDE047" : "#7DD3FC"}
-      />
-      <circle cx="402" cy="141" r="36" fill={debug ? "#FFFBEB" : "#F8FAFC"} />
-      <rect
-        x="368"
-        y="337"
-        width="68"
-        height="68"
-        rx="22"
-        fill={debug ? "#FDE68A" : "#5EEAD4"}
-      />
-      <polygon
-        points="330,256 288,329 204,329 162,256 204,183 288,183"
-        fill={debug ? "#FFFBEB" : "#FFFFFF"}
-      />
-      <polygon
-        points="298,256 272,301 220,301 194,256 220,211 272,211"
-        fill={debug ? "#92400E" : "#143D96"}
-      />
-      <path
-        d="M222 256H259M244 236L266 256L244 276"
-        stroke={debug ? "#FFFBEB" : "#FFFFFF"}
-        strokeWidth="18"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
     </svg>
   );
 }
